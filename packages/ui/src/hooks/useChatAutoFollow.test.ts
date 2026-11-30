@@ -109,6 +109,28 @@ const installMinimalDom = (): (() => void) => {
   };
 };
 
+
+const installFakeResizeObserver = (callbacks: Array<(entries: unknown[]) => void>) => {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'ResizeObserver');
+  class FakeResizeObserver {
+    constructor(callback: (entries: unknown[]) => void) {
+      callbacks.push(callback);
+    }
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  Object.defineProperty(globalThis, 'ResizeObserver', {
+    configurable: true,
+    writable: true,
+    value: FakeResizeObserver,
+  });
+  return () => {
+    if (descriptor) Object.defineProperty(globalThis, 'ResizeObserver', descriptor);
+    else Reflect.deleteProperty(globalThis, 'ResizeObserver');
+  };
+};
+
 const roots: Root[] = [];
 const domRestores: Array<() => void> = [];
 
@@ -265,6 +287,83 @@ describe('useChatAutoFollow real hook transitions (simulated scroll element)', (
     await renderOptions(baseOptions({ sessionMessageCount: 3, latestTailEntryId: 'notice-1' }));
     expect(get().state).toBe('released');
     expect(fakeEl.scrollTop).toBe(0);
+  });
+
+  test('resize observer follows idle growth while pinned', async () => {
+    const callbacks: Array<(entries: unknown[]) => void> = [];
+    const restore = installFakeResizeObserver(callbacks);
+    try {
+      const fakeEl = createFakeScrollElement();
+      const { get } = await mountAutoFollow(baseOptions(), fakeEl);
+      expect(callbacks.length).toBeGreaterThan(0);
+
+      // Content grows while the reader is still pinned to the bottom.
+      fakeEl.scrollHeight = 1400;
+      fakeEl.scrollTop = 200;
+      await act(async () => {
+        callbacks[callbacks.length - 1]([]);
+      });
+
+      expect(get().state).toBe('following');
+      expect(fakeEl.scrollTop).toBe(1400 + 4096);
+    } finally {
+      restore();
+    }
+  });
+
+  test('resize observer does not move a reader who scrolled up', async () => {
+    const callbacks: Array<(entries: unknown[]) => void> = [];
+    const restore = installFakeResizeObserver(callbacks);
+    try {
+      const fakeEl = createFakeScrollElement();
+      const { get } = await mountAutoFollow(baseOptions(), fakeEl);
+      await act(async () => {
+        await get().restoreSnapshot();
+      });
+
+      fakeEl.scrollTop = 0;
+      await act(async () => {
+        getScrollHandler(fakeEl)();
+      });
+      expect(get().state).toBe('released');
+
+      fakeEl.scrollHeight = 1400;
+      await act(async () => {
+        callbacks[callbacks.length - 1]([]);
+      });
+
+      expect(get().state).toBe('released');
+      expect(fakeEl.scrollTop).toBe(0);
+    } finally {
+      restore();
+    }
+  });
+
+  test('resize observer follows after the entry stick ends', async () => {
+    const callbacks: Array<(entries: unknown[]) => void> = [];
+    const restore = installFakeResizeObserver(callbacks);
+    try {
+      const fakeEl = createFakeScrollElement();
+      const { get } = await mountAutoFollow(baseOptions(), fakeEl);
+      expect(callbacks.length).toBeGreaterThan(0);
+
+      // Let the entry stick quiet timer end the stick, leaving the generic
+      // following branch as the only follow path.
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 700));
+      });
+
+      fakeEl.scrollHeight = 1400;
+      fakeEl.scrollTop = 200;
+      await act(async () => {
+        callbacks[callbacks.length - 1]([]);
+      });
+
+      expect(get().state).toBe('following');
+      expect(fakeEl.scrollTop).toBe(1400 + 4096);
+    } finally {
+      restore();
+    }
   });
 
   test('a scroll that releases following also ends the entry stick', async () => {

@@ -327,7 +327,7 @@ export const useChatAutoFollow = ({
     }
 
     if (stateRef.current === 'following' && (isAuto(el) || isAnimationGuardActive())) {
-      scrollToBottom(false);
+      scrollToBottom(true);
       return;
     }
 
@@ -373,17 +373,23 @@ export const useChatAutoFollow = ({
         if (grew) armEntryStickQuiet();
         return;
       }
-      if (!isActive()) return;
+      // Follow the content whenever the reader is still pinned to the bottom,
+      // including an idle session landing its first transcript: the tail effect
+      // scrolls once, before the layout settles, and nothing else follows the
+      // settle. Scrolling up releases the pin, so this never pulls the reader
+      // back down.
       if (stateRef.current !== 'following') return;
-      scrollToBottom(false);
+      scrollToBottom(true);
     });
     observer.observe(container);
     const inner = container.firstElementChild;
     if (inner instanceof Element) {
       observer.observe(inner);
     }
-    return () => observer.disconnect();
-  }, [armEntryStickQuiet, containerEl, isActive, scrollToBottom, setStateValue, updateOverflowAndButton]);
+    return () => {
+      observer.disconnect();
+    };
+  }, [armEntryStickQuiet, containerEl, scrollToBottom, setStateValue, updateOverflowAndButton]);
 
   React.useEffect(() => {
     updateOverflowAndButton();
@@ -398,8 +404,12 @@ export const useChatAutoFollow = ({
   React.useEffect(() => {
     const previous = tailRef.current;
     tailRef.current = { key: currentSessionKey, count: sessionMessageCount, tailId: latestTailEntryId };
-    if (!previous || !currentSessionKey || previous.key !== currentSessionKey) return;
-    const appended = sessionMessageCount > previous.count
+    if (!currentSessionKey) return;
+    // Session switches are handled by the initial restore; follow the first
+    // load's arrival as well, not just later appends, so a settled session
+    // opens at the bottom once its transcript lands.
+    if (previous && previous.key !== currentSessionKey) return;
+    const appended = !previous || sessionMessageCount > previous.count
       || (latestTailEntryId !== null && latestTailEntryId !== previous.tailId);
     if (!appended) return;
     if (sessionIsWorkingRef.current || stateRef.current !== 'following') return;
@@ -419,7 +429,7 @@ export const useChatAutoFollow = ({
         return;
       }
       if (stateRef.current === 'following') {
-        scrollToBottom(false);
+        scrollToBottom(true);
       }
     },
     [armEntryStickQuiet, scrollToBottom, updateOverflowAndButton],
@@ -434,7 +444,7 @@ export const useChatAutoFollow = ({
 
       const kick = () => {
         if (stateRef.current === 'following') {
-          scrollToBottom(false);
+          scrollToBottom(true);
         }
       };
 
