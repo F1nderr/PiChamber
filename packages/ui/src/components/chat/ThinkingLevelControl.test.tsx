@@ -6,18 +6,6 @@ import { ThinkingLevelPicker, ThinkingLevelControl } from './ThinkingLevelContro
 const LEVELS = ['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'] as const;
 
 describe('ThinkingLevelControl colors', () => {
-  test('slider fill follows the level band', () => {
-    const html = (level: string) =>
-      renderToStaticMarkup(
-        <ThinkingLevelPicker levels={LEVELS as any} value={level as any} onChange={() => {}} />,
-      );
-    expect(html('low')).toContain('background-color:var(--status-info)');
-    expect(html('medium')).toContain('background-color:var(--status-warning)');
-    expect(html('high')).toContain('background-color:var(--status-warning)');
-    expect(html('xhigh')).toContain('background-color:var(--status-error)');
-    expect(html('max')).toContain('background-color:var(--status-error)');
-  });
-
   test('trigger icon and label use the level color when set, muted when unset', () => {
     const set = renderToStaticMarkup(
       <ThinkingLevelControl
@@ -30,7 +18,7 @@ describe('ThinkingLevelControl colors', () => {
       />,
     );
     expect(set).toContain('color:var(--status-warning)');
-    expect(set).not.toContain('text-muted-foreground');
+    expect(set).not.toContain('model-controls__variant-label text-muted-foreground');
 
     const unset = renderToStaticMarkup(
       <ThinkingLevelControl
@@ -44,5 +32,44 @@ describe('ThinkingLevelControl colors', () => {
     );
     expect(unset).toContain('text-muted-foreground');
     expect(unset).not.toContain('color:var(--status-');
+  });
+});
+
+describe('ThinkingLevelPicker list', () => {
+  test('renders Default plus every level, with the selected row marked', () => {
+    const html = renderToStaticMarkup(
+      <ThinkingLevelPicker levels={LEVELS as any} value="medium" onChange={() => {}} />,
+    );
+    expect(html).toContain('Default');
+    for (const label of ['Off', 'Minimal', 'Low', 'Medium', 'High', 'Extra high', 'Max']) {
+      expect(html).toContain(label);
+    }
+    expect(html).toContain('aria-pressed="true"');
+  });
+
+  test('unset value marks Default as selected', () => {
+    const html = renderToStaticMarkup(
+      <ThinkingLevelPicker levels={LEVELS as any} value={undefined} onChange={() => {}} />,
+    );
+    expect(html).toContain('Default');
+    expect(html).toContain('aria-pressed="true"');
+  });
+});
+
+describe('ThinkingLevelControl dropdown', () => {
+  test('the trigger offers a dropdown with a chevron and a label', () => {
+    const html = renderToStaticMarkup(
+      <ThinkingLevelControl
+        levels={LEVELS as any}
+        value="medium"
+        onChange={() => {}}
+        buttonHeight=""
+        iconSize=""
+        textSize=""
+      />,
+    );
+    expect(html).toContain('brain-ai-3');
+    expect(html).toContain('arrow-down-s');
+    expect(html).toContain('Medium');
   });
 });

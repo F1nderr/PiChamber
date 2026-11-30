@@ -4,7 +4,7 @@
     "name": "PiChamber",
     "description": "OLED black workspace with graphite surfaces and violet/cyan accents",
     "author": "PiChamber",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "variant": "dark",
     "tags": [
       "dark",
@@ -15,29 +15,29 @@
   },
   "colors": {
     "primary": {
-      "base": "#0674f3",
-      "hover": "#1a7ff4",
-      "active": "#2e8af5",
+      "base": "#0070F3",
+      "hover": "#1F86F4",
+      "active": "#3D8EF5",
       "foreground": "#ffffff",
-      "muted": "#0674f380",
-      "emphasis": "#1a7ff4"
+      "muted": "#0070f380",
+      "emphasis": "#2E8FF7"
     },
     "surface": {
       "background": "#000000",
-      "foreground": "#dddddd",
-      "muted": "#000000",
-      "mutedForeground": "#7b7b7b",
-      "elevated": "#070707",
-      "elevatedForeground": "#dddddd",
+      "foreground": "#EDEDED",
+      "muted": "#0A0A0A",
+      "mutedForeground": "#888888",
+      "elevated": "#111111",
+      "elevatedForeground": "#EDEDED",
       "overlay": "#000000b3",
-      "subtle": "#060606"
+      "subtle": "#070707"
     },
     "interactive": {
       "border": "#ffffff12",
       "borderHover": "#ffffff33",
       "borderFocus": "#a1cdfe",
       "selection": "#2c2c2c",
-      "selectionForeground": "#dddddd",
+      "selectionForeground": "#EDEDED",
       "focus": "#a1cdfe",
       "focusRing": "#a1cdfe40",
       "cursor": "#ededed",
@@ -72,7 +72,7 @@
     "syntax": {
       "base": {
         "background": "#0b0b0e",
-        "foreground": "#dddddd",
+        "foreground": "#EDEDED",
         "comment": "#878787",
         "keyword": "#F75590",
         "string": "#63C46D",
@@ -130,22 +130,22 @@
       }
     },
     "markdown": {
-      "heading1": "#dddddd",
-      "heading2": "#dddddd",
-      "heading3": "#dddddd",
-      "heading4": "#dddddd",
+      "heading1": "#EDEDED",
+      "heading2": "#EDEDED",
+      "heading3": "#EDEDED",
+      "heading4": "#EDEDED",
       "link": "#137bf4",
-      "linkHover": "#1a7ff4",
+      "linkHover": "#1F86F4",
       "inlineCode": "#63C46D",
-      "inlineCodeBackground": "#060606",
+      "inlineCodeBackground": "#070707",
       "blockquote": "#878787",
       "blockquoteBorder": "#ffffff1a",
-      "listMarker": "#0674f399"
+      "listMarker": "#0070f399"
     },
     "chat": {
-      "userMessage": "#dddddd",
+      "userMessage": "#EDEDED",
       "userMessageBackground": "#081221",
-      "assistantMessage": "#dddddd",
+      "assistantMessage": "#EDEDED",
       "assistantMessageBackground": "#000000",
       "timestamp": "#83838d",
       "divider": "#ffffff1a"

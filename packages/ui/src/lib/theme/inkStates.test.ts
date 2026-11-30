@@ -13,9 +13,9 @@ const byId = (id: string) => {
 describe('withInkStates', () => {
   test('derives hover, pressed and borders from the primary text at fixed alphas', () => {
     const dark = withInkStates(byId('pichamber-dark'));
-    expect(dark.colors.interactive.hover).toBe('#dddddd0f');
-    expect(dark.colors.interactive.active).toBe('#dddddd1a');
-    expect(dark.colors.interactive.border).toBe('#dddddd21');
+    expect(dark.colors.interactive.hover).toBe('#ededed0f');
+    expect(dark.colors.interactive.active).toBe('#ededed1a');
+    expect(dark.colors.interactive.border).toBe('#ededed21');
 
     const light = withInkStates(byId('pichamber-light'));
     expect(light.colors.interactive.hover).toBe('#2d2d340a');

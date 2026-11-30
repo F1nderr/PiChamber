@@ -5,13 +5,12 @@ import { Input } from '@/components/ui/input';
 import { MobileOverlayPanel } from '@/components/ui/MobileOverlayPanel';
 import { ProviderLogo } from '@/components/ui/ProviderLogo';
 import { mergeModelMetadataWithLiveModel } from '@/lib/modelMetadata';
-import { parsePiThinkingLevel } from '@/lib/pi/thinking';
+import { parsePiThinkingLevel, thinkingLevelLabel } from '@/lib/pi/thinking';
 import type { PiThinkingLevel } from '@/lib/pi/types';
 import type { ModelMetadata } from '@/types';
 import { cn } from '@/lib/utils';
 import { formatEffortLabel } from '../mobileControlsUtils';
 import { formatTokens, getCapabilityIcons, getModalityIcons } from '../modelControlsMetadata';
-import { ThinkingLevelPicker } from '../ThinkingLevelControl';
 
 export type ProviderModel = Record<string, unknown> & { id?: string; name?: string };
 
@@ -216,12 +215,27 @@ export const MobileModelPickerPanel: React.FC<MobileModelPickerPanelProps> = ({
         </div>
         {isExpanded && hasVariants ? (
           <div className="border-t border-border/30 px-1 py-1" data-no-drawer-swipe="true">
-            <ThinkingLevelPicker
-              levels={variantOptions}
-              value={parsePiThinkingLevel(effectiveVariant) ?? undefined}
-              onChange={() => {}}
-              onCommit={(next) => onUpdatePendingThinkingVariant(rowKey, next as string | undefined)}
-            />
+            <div className="flex flex-wrap items-center gap-1 px-1 py-0.5">
+              {[undefined, ...variantOptions].map((option) => {
+                const selected = (parsePiThinkingLevel(effectiveVariant) ?? undefined) === option;
+                return (
+                  <button
+                    key={option ?? 'default'}
+                    type="button"
+                    onClick={() => onUpdatePendingThinkingVariant(rowKey, option)}
+                    className={cn(
+                      'rounded-md px-2 py-1 typography-micro font-medium transition-colors',
+                      selected
+                        ? 'bg-interactive-selection text-interactive-selection-foreground'
+                        : 'text-muted-foreground hover:bg-interactive-hover hover:text-foreground',
+                    )}
+                    aria-pressed={selected}
+                  >
+                    {thinkingLevelLabel(option)}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         ) : null}
       </div>

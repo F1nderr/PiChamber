@@ -104,11 +104,11 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-9 px-3.5 has-[>svg]:px-3",
-        sm: "h-8 gap-1.5 px-2.5 has-[>svg]:px-2 rounded-[5px]",
+        default: "h-8 px-3.5 has-[>svg]:px-3",
+        sm: "h-7 gap-1.5 px-2.5 has-[>svg]:px-2 rounded-[5px]",
         xs: "h-6 gap-1 px-2 typography-meta has-[>svg]:px-1.5 rounded-[4px]",
-        lg: "h-10 px-4 has-[>svg]:px-3.5 rounded-[6px]",
-        icon: "size-9",
+        lg: "h-9 px-4 has-[>svg]:px-3.5 rounded-[6px]",
+        icon: "size-8",
       },
     },
     defaultVariants: {

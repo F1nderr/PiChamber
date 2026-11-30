@@ -10,7 +10,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
  * call sites may only add layout (width/min-width/max-width, truncation).
  *
  * Sizes:
- * - `sm`      — dense surfaces: chat composer, toolbars, list rows (h-6).
+ * - `sm`      — dense surfaces: chat composer, toolbars, list rows (h-7).
  * - `default` — forms, dialogs, and settings pages (h-8).
  */
 export const dropdownTriggerVariants = cva(
@@ -25,7 +25,7 @@ export const dropdownTriggerVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-6 min-h-6 px-2 [&_svg:not([class*='size-'])]:size-3.5",
+        sm: "h-7 min-h-7 px-2 [&_svg:not([class*='size-'])]:size-3.5",
         default: "h-8 min-h-8 px-3 [&_svg:not([class*='size-'])]:size-4",
       },
     },
