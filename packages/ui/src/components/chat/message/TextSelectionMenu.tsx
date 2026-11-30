@@ -328,7 +328,7 @@ export const TextSelectionMenu: React.FC<TextSelectionMenuProps> = ({ containerR
         ref={menuRef}
         className={cn(
           'fixed left-3 right-3 bottom-0 z-50 mx-auto max-w-[420px]',
-          'rounded-2xl border border-[var(--interactive-border)]',
+          'rounded-lg border border-[var(--interactive-border)]',
           'bg-[var(--surface-elevated)] p-2 shadow-lg',
           'safe-area-bottom',
           'transition-[opacity,transform] duration-200 ease-out will-change-[opacity,transform]',
@@ -342,7 +342,7 @@ export const TextSelectionMenu: React.FC<TextSelectionMenuProps> = ({ containerR
           <button
             onClick={handleAddToChat}
             className={cn(
-              'flex min-w-0 items-center gap-2 rounded-xl px-3 py-2.5 text-left',
+              'flex min-w-0 items-center gap-2 rounded-lg px-3 py-2.5 text-left',
               'text-sm font-medium leading-tight',
               'bg-[var(--primary-base)] text-[var(--primary-foreground)]',
               'active:opacity-80',
@@ -358,7 +358,7 @@ export const TextSelectionMenu: React.FC<TextSelectionMenuProps> = ({ containerR
           <button
             onClick={handleCreateNewSession}
             className={cn(
-              'flex min-w-0 items-center gap-2 rounded-xl px-3 py-2.5 text-left',
+              'flex min-w-0 items-center gap-2 rounded-lg px-3 py-2.5 text-left',
               'text-sm font-medium leading-tight',
               'bg-[var(--interactive-selection)] text-[var(--interactive-selection-foreground)]',
               'active:opacity-80',
@@ -374,7 +374,7 @@ export const TextSelectionMenu: React.FC<TextSelectionMenuProps> = ({ containerR
           <button
             onClick={handleCopy}
             className={cn(
-              'flex min-w-0 items-center gap-2 rounded-xl px-3 py-2.5 text-left',
+              'flex min-w-0 items-center gap-2 rounded-lg px-3 py-2.5 text-left',
               'text-sm font-medium leading-tight',
               'bg-[var(--surface-muted)] text-[var(--surface-foreground)]',
               'active:opacity-80',

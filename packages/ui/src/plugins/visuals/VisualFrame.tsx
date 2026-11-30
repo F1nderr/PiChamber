@@ -222,7 +222,7 @@ export function VisualExpandDialog({
   );
 }
 
-const FIGURE_CLASS = 'my-3 overflow-hidden rounded-xl border border-border/60 bg-background';
+const FIGURE_CLASS = 'my-3 overflow-hidden rounded-lg border border-border/60 bg-background';
 const HEADER_CLASS = '@container flex h-10 items-center gap-2 border-b border-border/60 pl-3.5 pr-1.5';
 
 /** A `render_choices` call still being written: its title and how much so far. */

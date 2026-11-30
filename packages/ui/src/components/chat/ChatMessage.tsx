@@ -324,7 +324,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   }
 
   const assistantTopPaddingClass = 'pt-0';
-  const userMessageRadius = 'var(--radius-xl)';
+  const userMessageRadius = 'var(--radius-lg)';
   const userMessageBodyProps = {
     sessionId: message.info.sessionID,
     messageId: message.info.id,

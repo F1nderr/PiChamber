@@ -154,7 +154,7 @@ const WorktreeRow: React.FC<{
 };
 
 const folderBarRowClass = (mobileVariant: boolean, selected: boolean) => cn(
-  'relative flex w-full items-center gap-1.5 rounded-xl px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
+  'relative flex w-full items-center gap-1.5 rounded-lg px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
   mobileVariant && 'py-1.5',
   selected
     ? 'bg-interactive-selection text-foreground'

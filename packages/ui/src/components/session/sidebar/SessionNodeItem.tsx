@@ -487,7 +487,7 @@ function SessionNodeItemComponent(props: SessionNodeItemProps): React.ReactNode 
                 }}
                 className={cn(
                   'group relative flex cursor-pointer items-start px-3 transition-colors',
-                  isTree ? treeRowSpacingClassName : 'my-1 rounded-xl py-2.5',
+                  isTree ? treeRowSpacingClassName : 'my-1 rounded-lg py-2.5',
                   !rowBackground && depth > 0
                     ? 'bg-secondary/30 hover:bg-interactive-hover'
                     : !rowBackground
@@ -499,6 +499,13 @@ function SessionNodeItemComponent(props: SessionNodeItemProps): React.ReactNode 
               />
             }
           >
+            {(isActive || isRowSelected) && !rowBackground ? (
+              <span
+                aria-hidden="true"
+                data-session-active-indicator="true"
+                className="absolute left-1 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-sm bg-[var(--primary-base)]"
+              />
+            ) : null}
             <div
               className={cn('flex min-w-0 flex-1 items-start', showWorkingOverlay && 'oc-session-row-working-fade')}
               data-clear-on-hover={showWorkingOverlay && showQuickArchiveAction ? 'true' : undefined}
@@ -705,7 +712,7 @@ function SessionNodeItemComponent(props: SessionNodeItemProps): React.ReactNode 
                     {trailingLabel}
                   </span>
                 ) : (
-                  <span className="typography-micro text-subtle-foreground whitespace-nowrap">
+                  <span className="typography-micro tabular-nums text-subtle-foreground whitespace-nowrap">
                     {sessionCompactUpdatedLabel}
                   </span>
                 )}

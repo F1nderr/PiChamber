@@ -57,7 +57,7 @@ export const ToolScrollableSection: React.FC<ToolScrollableSectionProps> = ({
                     isFollowingRef.current = element.scrollHeight - element.scrollTop - element.clientHeight <= 2;
                 }}
                 className={cn(
-                    'tool-output-surface p-2 rounded-xl w-full min-w-0',
+                    'tool-output-surface p-2 rounded-lg w-full min-w-0',
                     maxHeightClass,
                     disableHorizontal ? 'overflow-y-auto overflow-x-hidden' : 'overflow-auto',
                     className,

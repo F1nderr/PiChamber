@@ -5,7 +5,7 @@
  * open, so lists never decode attachment bytes by default.
  */
 export const attachmentPreviewTooltipContentClassName =
-  'p-1.5 max-w-[260px] overflow-hidden rounded-xl bg-popover/95 border border-border shadow-lg';
+  'p-1.5 max-w-[260px] overflow-hidden rounded-lg bg-popover/95 border border-border shadow-lg';
 
 export interface AttachmentPreviewTooltipContentProps {
   imageUrl?: string;

@@ -132,6 +132,13 @@ export interface Theme {
       bash?: Record<string, string>;
       lsp?: Record<string, string>;
     };
+    thinking?: {
+      icon?: string;
+      title?: string;
+      summary?: string;
+      border?: string;
+      background?: string;
+    };
     forms?: Record<string, string>;
     buttons?: {
       primary?: ButtonVariant;

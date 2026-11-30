@@ -256,8 +256,8 @@ export const MobileServersManager: React.FC<MobileServersManagerProps> = ({
       <div className={frameClass}>
         <form className={scrollClass} onSubmit={handlePasswordSubmit}>
           <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-3 rounded-[18px] border border-border/70 bg-surface-elevated px-3.5 py-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-[12px] bg-interactive-hover text-foreground">
+            <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-surface-elevated px-3.5 py-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-interactive-hover text-foreground">
                 <Icon name="lock" className="size-[18px]" />
               </span>
               <div className="min-w-0">

@@ -80,7 +80,7 @@ export function SettingsNav({
                 openPage('servers');
               }}
               className={cn(
-                'flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left shadow-sm hover:bg-interactive-hover/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
+                'flex w-full items-center justify-between gap-3 rounded-lg border px-4 py-3.5 text-left shadow-sm hover:bg-interactive-hover/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
                 activeRemoteLabel
                   ? 'border-[var(--status-success)]/30 bg-[var(--status-success)]/10'
                   : 'border-border bg-card'

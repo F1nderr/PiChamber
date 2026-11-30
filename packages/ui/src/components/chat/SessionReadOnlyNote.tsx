@@ -32,7 +32,7 @@ export const SessionReadOnlyNote: React.FC<{ sessionId: string }> = ({ sessionId
 
   return (
     <div className="chat-input-column">
-      <div className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-border/40 bg-card px-3 py-2" role="status">
+      <div className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-border/40 bg-card px-3 py-2" role="status">
         <p className="min-w-0 typography-meta text-muted-foreground text-pretty">
           {`This session is read-only: its project is sandboxed and the sandbox cannot start. ${sandboxReasonText(readOnly.reason)}`}
         </p>

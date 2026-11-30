@@ -12,6 +12,7 @@ import {
   resolveComposerThinkingForModel,
   resolveCreateThinking,
   resolveExistingSessionComposerSelection,
+  thinkingLevelColor,
   thinkingLevelLabel,
 } from './thinking';
 
@@ -54,6 +55,18 @@ describe('thinking levels', () => {
     expect(cycleThinkingLevel(levels, undefined, -1)).toBe('high');
     expect(cycleThinkingLevel(['off'], undefined, 1)).toBe(undefined);
     expect(cycleThinkingLevel(levels, 'xhigh', 1)).toBe('off');
+  });
+
+  test('colors thinking levels by band', () => {
+    expect(thinkingLevelColor(undefined)).toBeUndefined();
+    expect(thinkingLevelColor('off')).toBeUndefined();
+    expect(thinkingLevelColor('minimal')).toBe('var(--status-info)');
+    expect(thinkingLevelColor('low')).toBe('var(--status-info)');
+    expect(thinkingLevelColor('medium')).toBe('var(--status-warning)');
+    expect(thinkingLevelColor('high')).toBe('var(--status-warning)');
+    expect(thinkingLevelColor('xhigh')).toBe('var(--status-error)');
+    expect(thinkingLevelColor('max')).toBe('var(--status-error)');
+    expect(thinkingLevelColor('custom')).toBe('var(--thinking-icon)');
   });
 
   test('labels thinking levels and snaps slider ticks', () => {

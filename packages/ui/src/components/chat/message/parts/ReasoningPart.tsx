@@ -4,12 +4,14 @@ import type { Part } from '@/lib/chat/types';
 import { cn } from '@/lib/utils';
 import type { ContentChangeReason } from '@/hooks/useChatAutoFollow';
 import { ScrollableOverlay } from '@/components/ui/ScrollableOverlay';
+import type { CSSProperties } from 'react';
 import { Icon } from '@/components/icon/Icon';
 import { MarkdownRenderer } from '../../MarkdownRenderer';
 import { MinDurationShineText } from './MinDurationShineText';
-import { TOOL_NORMAL_TITLE_STYLE } from './toolPartStyles';
 import { useStreamingTextThrottle } from '../../hooks/useStreamingTextThrottle';
 import type { StreamPhase } from '../types';
+
+const THINKING_TITLE_STYLE: CSSProperties = { color: 'var(--thinking-title)' };
 
 type PartWithText = Part & {
     text?: string;
@@ -350,7 +352,7 @@ export const ReasoningTimelineBlock: React.FC<ReasoningTimelineBlockProps> = ({
                                 isExpanded && 'opacity-0',
                                 !isExpanded && 'group-hover/tool:opacity-0',
                             )}
-                            style={{ color: 'var(--tools-icon)' }}
+                            style={{ color: 'var(--thinking-icon)' }}
                         >
                             <Icon name="brain-ai-3" className="h-3.5 w-3.5" />
                         </div>
@@ -360,7 +362,7 @@ export const ReasoningTimelineBlock: React.FC<ReasoningTimelineBlockProps> = ({
                                 isExpanded && 'opacity-100',
                                 !isExpanded && 'opacity-0 group-hover/tool:opacity-100',
                             )}
-                            style={{ color: 'var(--tools-icon)' }}
+                            style={{ color: 'var(--thinking-icon)' }}
                         >
                             {isExpanded ? <Icon name="arrow-down-s" className="h-3.5 w-3.5" /> : <Icon name="arrow-right-s" className="h-3.5 w-3.5" />}
                         </div>
@@ -369,7 +371,7 @@ export const ReasoningTimelineBlock: React.FC<ReasoningTimelineBlockProps> = ({
                     <MinDurationShineText
                         active={isStreaming}
                         className={cn('flex h-5 items-center typography-markdown font-medium text-[length:var(--text-markdown)] leading-none tracking-normal')}
-                        style={TOOL_NORMAL_TITLE_STYLE}
+                        style={THINKING_TITLE_STYLE}
                         title={variant === 'justification' ? 'Justification' : 'Thinking'}
                     >
                         {variant === 'justification' ? 'Justification' : 'Thinking'}
@@ -379,7 +381,7 @@ export const ReasoningTimelineBlock: React.FC<ReasoningTimelineBlockProps> = ({
                 {!isExpanded && summary ? (
                     <span
                         className={cn('flex h-5 flex-1 items-center min-w-0 truncate typography-code font-mono text-[length:var(--text-code)] leading-none tracking-normal')}
-                        style={{ color: 'var(--tools-description)', opacity: 0.8 }}
+                        style={{ color: 'var(--thinking-summary)', opacity: 0.9 }}
                         title={summary}
                     >
                         {summary}
@@ -413,7 +415,7 @@ export const ReasoningTimelineBlock: React.FC<ReasoningTimelineBlockProps> = ({
                             <span
                                 aria-hidden="true"
                                 className="pointer-events-none absolute bottom-0 left-0 top-0 w-px"
-                                style={{ backgroundColor: 'var(--tools-border)' }}
+                                style={{ backgroundColor: 'var(--thinking-border)' }}
                             />
                         ) : null}
                         <ScrollableOverlay

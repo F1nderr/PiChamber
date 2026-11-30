@@ -156,7 +156,7 @@ const DraftAttachmentCard = memo(({
 
   return (
     <article className={cn(
-      'group relative min-w-0 overflow-hidden rounded-xl border w-full',
+      'group relative min-w-0 overflow-hidden rounded-lg border w-full',
       uploadError
         ? 'border-[var(--status-error)]/50 bg-[var(--status-error-background)]/40'
         : 'border-border/60 bg-[var(--surface-elevated)]',
@@ -212,7 +212,7 @@ const DraftAttachmentCard = memo(({
       </Tooltip>
 
       {isUploading ? (
-        <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg">
           <span className="attachment-upload-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-foreground/10 to-transparent" />
         </span>
       ) : null}

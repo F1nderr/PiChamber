@@ -51,7 +51,7 @@ const SwitcherRow: React.FC<{
     <button
       type="button"
       className={cn(
-        'flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors active:bg-interactive-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary',
+        'flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors active:bg-interactive-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary',
         active && 'bg-[color-mix(in_srgb,var(--primary)_10%,transparent)]',
       )}
       onClick={onSelect}
@@ -122,7 +122,7 @@ export const MobileSessionSwitcher: React.FC<{
         role="dialog"
         aria-label={"Open session switcher"}
         className={cn(
-          'flex flex-col overflow-hidden rounded-[20px] border border-border/70 bg-[var(--surface-elevated)] p-2 shadow-[0_12px_32px_rgb(0_0_0_/_0.2)] will-change-transform',
+          'flex flex-col overflow-hidden rounded-xl border border-border/70 bg-[var(--surface-elevated)] p-2 shadow-[0_12px_32px_rgb(0_0_0_/_0.2)] will-change-transform',
           isPopover ? 'absolute origin-top-left' : 'mx-3 mt-2',
           isExiting ? 'pointer-events-none' : 'pointer-events-auto',
         )}

@@ -134,7 +134,7 @@ const SelectBody: React.FC<SelectBodyProps> = ({
               onFocus={() => setHighlightedIndex(index)}
               onClick={() => onRespond({ value: option })}
               className={cn(
-                'flex w-full items-start gap-2.5 rounded-xl px-2 py-1.5 text-left outline-none',
+                'flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left outline-none',
                 'focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-interactive-focusRing',
                 isHighlighted && 'bg-interactive-hover',
               )}
@@ -213,7 +213,7 @@ const ChooseBody: React.FC<ChooseBodyProps> = ({
               onFocus={() => setHighlightedIndex(index)}
               onClick={() => onChoose(choice.id)}
               className={cn(
-                'flex w-full items-start gap-2.5 rounded-xl px-2 py-1.5 text-left outline-none',
+                'flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left outline-none',
                 'focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-interactive-focusRing',
                 isHighlighted && 'bg-interactive-hover',
               )}
@@ -588,7 +588,7 @@ const OtherSessionsNeedInputStrip: React.FC<{ sessions: ReadonlyArray<OtherNeedi
     <div
       role="region"
       aria-label="Other sessions need input"
-      className="overflow-hidden rounded-xl border border-border/80 bg-card p-1.5 shadow-md"
+      className="overflow-hidden rounded-lg border border-border/80 bg-card p-1.5 shadow-md"
     >
       <ul className="flex flex-col">
         {visible.map((item) => {
@@ -841,7 +841,7 @@ export const ExtensionPromptDock: React.FC<ExtensionPromptDockProps> = ({ sessio
         onKeyDown={handleKeyDown}
         // Same surface as the composer card below it (ChatInput's
         // data-composer-card): radius, fill and shadow, no border.
-        className="relative z-40 overflow-hidden rounded-[1.5rem] bg-[var(--surface-elevated)] shadow-[0_0_0_1px_rgb(0_0_0_/_0.03),0_6px_20px_-6px_rgb(0_0_0_/_0.16)] outline-none"
+        className="relative z-40 overflow-hidden rounded-[12px] bg-[var(--surface-elevated)] shadow-[0_0_0_1px_rgb(0_0_0_/_0.03),0_6px_20px_-6px_rgb(0_0_0_/_0.16)] outline-none"
       >
         <div className="flex items-center gap-2 py-2.5 pl-4 pr-2.5">
           <button

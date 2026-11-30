@@ -386,6 +386,12 @@ const sidebarBaseRgb = hexToRgb(theme.colors.surface.muted);
       vars.push(...this.generateDefaultToolColors(theme));
     }
 
+    if (colors.thinking) {
+      vars.push(...this.generateThinkingColors(colors.thinking, theme));
+    } else {
+      vars.push(...this.generateDefaultThinkingColors(theme));
+    }
+
     return vars;
   }
 
@@ -497,6 +503,27 @@ const sidebarBaseRgb = hexToRgb(theme.colors.surface.muted);
     }
 
     return vars;
+  }
+
+  private generateThinkingColors(thinking: NonNullable<Theme['colors']['thinking']>, theme: Theme): string[] {
+    const vars: string[] = [];
+    vars.push(`  --thinking-icon: ${thinking.icon || theme.colors.status.info};`);
+    vars.push(`  --thinking-title: ${thinking.title || thinking.icon || theme.colors.status.info};`);
+    vars.push(`  --thinking-summary: ${thinking.summary || theme.colors.surface.mutedForeground};`);
+    vars.push(`  --thinking-border: ${thinking.border || this.opacity(thinking.icon || theme.colors.status.info, 0.35)};`);
+    vars.push(`  --thinking-background: ${thinking.background || this.opacity(thinking.icon || theme.colors.status.info, 0.08)};`);
+    return vars;
+  }
+
+  private generateDefaultThinkingColors(theme: Theme): string[] {
+    const accent = theme.colors.status.info;
+    return [
+      `  --thinking-icon: ${accent};`,
+      `  --thinking-title: ${accent};`,
+      `  --thinking-summary: ${theme.colors.surface.mutedForeground};`,
+      `  --thinking-border: ${this.opacity(accent, 0.35)};`,
+      `  --thinking-background: ${this.opacity(accent, 0.08)};`,
+    ];
   }
 
   private generateDefaultToolColors(theme: Theme): string[] {

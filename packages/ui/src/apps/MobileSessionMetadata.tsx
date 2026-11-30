@@ -37,7 +37,7 @@ const MetadataRow: React.FC<{
   label: string;
   children: React.ReactNode;
 }> = ({ icon, iconNode, label, children }) => (
-  <div className="flex min-w-0 items-center gap-3 rounded-xl px-2.5 py-2.5">
+  <div className="flex min-w-0 items-center gap-3 rounded-lg px-2.5 py-2.5">
     <span className="flex size-5 shrink-0 items-center justify-center text-muted-foreground">
       {iconNode ?? (icon ? <Icon name={icon} className="size-[18px]" /> : null)}
     </span>

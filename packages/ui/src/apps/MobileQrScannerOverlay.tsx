@@ -91,8 +91,8 @@ export const MobileQrScannerOverlay: React.FC<{ onCancel: () => void }> = ({ onC
       className="fixed inset-0 z-[1000] flex flex-col bg-transparent px-6 pb-[calc(var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))+24px)] pt-[calc(var(--safe-area-inset-top,env(safe-area-inset-top,0px))+24px)] text-foreground"
     >
       <div className="flex flex-1 flex-col items-center justify-center gap-6">
-        <div className="aspect-square w-full max-w-72 rounded-[28px] border-2 border-foreground/90 shadow-[0_0_0_9999px_color-mix(in_srgb,var(--surface-background)_18%,transparent)]" aria-hidden />
-        <p className="max-w-sm rounded-[16px] border border-border/60 bg-background px-4 py-3 text-center typography-body text-foreground shadow-sm">
+        <div className="aspect-square w-full max-w-72 rounded-2xl border-2 border-foreground/90 shadow-[0_0_0_9999px_color-mix(in_srgb,var(--surface-background)_18%,transparent)]" aria-hidden />
+        <p className="max-w-sm rounded-xl border border-border/60 bg-background px-4 py-3 text-center typography-body text-foreground shadow-sm">
           {"On your computer, open «Add a device» to show a QR code, then scan it here."}
         </p>
       </div>

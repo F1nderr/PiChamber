@@ -184,7 +184,7 @@ const ContextPanelRailItem: React.FC<RailItemProps> = ({
           {surface.id === 'context' && chartDetails ? (
             <div className="w-[300px] overflow-hidden rounded-lg border border-border/70 bg-[var(--surface-elevated)] p-2 shadow-[0_8px_24px_rgb(0_0_0_/_0.18)]">
               <div className="space-y-1">
-                <div className="flex min-w-0 items-center gap-3 rounded-xl px-2.5 py-2.5">
+                <div className="flex min-w-0 items-center gap-3 rounded-lg px-2.5 py-2.5">
                   <span className="flex size-5 shrink-0 items-center justify-center text-muted-foreground">
                     <ContextProgressIcon percentage={chartDetails.percentage} className="size-[18px] -rotate-90" />
                   </span>
@@ -202,32 +202,32 @@ const ContextPanelRailItem: React.FC<RailItemProps> = ({
                 </div>
                 {chartDetails.hasData ? (
                   <>
-                    <div className="flex justify-between rounded-xl px-2.5 py-1.5 typography-micro">
+                    <div className="flex justify-between rounded-lg px-2.5 py-1.5 typography-micro">
                       <span className="text-muted-foreground">{"Used tokens"}</span>
                       <span className="font-medium text-foreground tabular-nums">{formatTokensCompact(chartDetails.totalTokens)}</span>
                     </div>
-                    <div className="flex justify-between rounded-xl px-2.5 py-1.5 typography-micro">
+                    <div className="flex justify-between rounded-lg px-2.5 py-1.5 typography-micro">
                       <span className="text-muted-foreground">{"Context limit"}</span>
                       <span className="font-medium text-foreground tabular-nums">{formatTokensCompact(chartDetails.contextLimit)}</span>
                     </div>
-                    <div className="flex justify-between rounded-xl px-2.5 py-1.5 typography-micro">
+                    <div className="flex justify-between rounded-lg px-2.5 py-1.5 typography-micro">
                       <span className="text-muted-foreground">{"Output limit"}</span>
                       <span className="font-medium text-foreground tabular-nums">{formatTokensCompact(chartDetails.outputLimit)}</span>
                     </div>
                     {typeof chartDetails.cacheRead === 'number' && typeof chartDetails.cacheWrite === 'number' ? (
                       <>
-                        <div className="flex justify-between rounded-xl px-2.5 py-1.5 typography-micro">
+                        <div className="flex justify-between rounded-lg px-2.5 py-1.5 typography-micro">
                           <span className="text-muted-foreground">{"Cache read"}</span>
                           <span className="font-medium text-foreground tabular-nums">{formatTokensCompact(chartDetails.cacheRead)}</span>
                         </div>
-                        <div className="flex justify-between rounded-xl px-2.5 py-1.5 typography-micro">
+                        <div className="flex justify-between rounded-lg px-2.5 py-1.5 typography-micro">
                           <span className="text-muted-foreground">{"Cache write"}</span>
                           <span className="font-medium text-foreground tabular-nums">{formatTokensCompact(chartDetails.cacheWrite)}</span>
                         </div>
                       </>
                     ) : null}
                     {typeof chartDetails.cacheHitPercent === 'number' ? (
-                      <div className="flex justify-between rounded-xl px-2.5 py-1.5 typography-micro">
+                      <div className="flex justify-between rounded-lg px-2.5 py-1.5 typography-micro">
                         <span className="text-muted-foreground">{"Cache hit"}</span>
                         <span className="font-medium text-foreground tabular-nums">{`${chartDetails.cacheHitPercent.toFixed(1)}%`}</span>
                       </div>

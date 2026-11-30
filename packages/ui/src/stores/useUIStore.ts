@@ -92,6 +92,7 @@ type EventStreamStatus =
   | 'error';
 
 const LEFT_SIDEBAR_MIN_WIDTH = 280;
+const LEFT_SIDEBAR_DEFAULT_WIDTH = 320;
 const activeMainTabByRuntime = new Map<string, MainTab>();
 
 const runtimeMemoryKey = (value?: string | null): string => {
@@ -417,7 +418,7 @@ export const useUIStore = create<UIStore>()(
 
         theme: 'system',
         isSidebarOpen: true,
-        sidebarWidth: LEFT_SIDEBAR_MIN_WIDTH,
+        sidebarWidth: LEFT_SIDEBAR_DEFAULT_WIDTH,
         hasManuallyResizedLeftSidebar: false,
         contextPanelByDirectory: {},
         browserRoutePreference: null,
@@ -533,7 +534,7 @@ export const useUIStore = create<UIStore>()(
             if (newOpen && !state.hasManuallyResizedLeftSidebar) {
               return {
                 isSidebarOpen: newOpen,
-                sidebarWidth: LEFT_SIDEBAR_MIN_WIDTH,
+                sidebarWidth: LEFT_SIDEBAR_DEFAULT_WIDTH,
               };
             }
             return { isSidebarOpen: newOpen };
@@ -546,10 +547,10 @@ export const useUIStore = create<UIStore>()(
               if (!open) {
                 return state;
               }
-              if (!state.hasManuallyResizedLeftSidebar && state.sidebarWidth !== LEFT_SIDEBAR_MIN_WIDTH) {
+              if (!state.hasManuallyResizedLeftSidebar && state.sidebarWidth !== LEFT_SIDEBAR_DEFAULT_WIDTH) {
                 return {
                   isSidebarOpen: open,
-                  sidebarWidth: LEFT_SIDEBAR_MIN_WIDTH,
+                  sidebarWidth: LEFT_SIDEBAR_DEFAULT_WIDTH,
                 };
               }
               return state;
@@ -557,7 +558,7 @@ export const useUIStore = create<UIStore>()(
             if (open && !state.hasManuallyResizedLeftSidebar) {
               return {
                 isSidebarOpen: open,
-                sidebarWidth: LEFT_SIDEBAR_MIN_WIDTH,
+                sidebarWidth: LEFT_SIDEBAR_DEFAULT_WIDTH,
               };
             }
             return { isSidebarOpen: open };

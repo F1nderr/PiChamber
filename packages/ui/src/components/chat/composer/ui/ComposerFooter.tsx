@@ -138,7 +138,7 @@ export function ComposerFooter(props: ComposerFooterProps) {
             <div className="flex min-h-0 flex-1 flex-col bg-transparent">
                 <div className="min-h-0 min-w-0 flex-1">{children}</div>
                 <div
-                    className={cn('flex-shrink-0', footerPaddingClass, 'flex items-center gap-x-1.5')}
+                    className={cn('flex-shrink-0 border-t border-[var(--interactive-border)]/60', footerPaddingClass, 'flex items-center gap-x-1.5')}
                     data-chat-input-footer="true"
                 >
                     <div className="flex w-full items-center justify-between gap-x-1.5">
@@ -196,7 +196,7 @@ export function ComposerFooter(props: ComposerFooterProps) {
             <div className="min-h-0 min-w-0 flex-1">{children}</div>
             <div
                 className={cn(
-                    'flex flex-shrink-0 items-center justify-between',
+                    'flex flex-shrink-0 items-center justify-between border-t border-[var(--interactive-border)]/60',
                     footerPaddingClass,
                     footerGapClass,
                 )}

@@ -288,7 +288,7 @@ export const QueuedMessageChips = memo(({ onEditMessage, onSendMessage }: Queued
 
     return (
         <div className="pb-2 w-full px-1">
-            <div className="rounded-xl border border-border/60 bg-[var(--surface-elevated)] text-[var(--surface-elevated-foreground)] shadow-sm overflow-hidden">
+            <div className="rounded-lg border border-border/60 bg-[var(--surface-elevated)] text-[var(--surface-elevated-foreground)] shadow-sm overflow-hidden">
                 {hasLocalQueue && target && (
                     <>
                         <div className="flex w-full items-center gap-2 px-3 py-2 text-left">

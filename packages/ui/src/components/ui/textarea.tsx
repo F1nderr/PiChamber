@@ -163,7 +163,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         onPointerDown={focusInnerTextarea}
         style={effectiveResizedHeight !== null ? { height: `${effectiveResizedHeight}px` } : undefined}
         className={cn(
-          "group/textarea relative flex w-full flex-col rounded-[var(--radius-xl)] bg-[var(--surface-elevated)] pb-2.5",
+          "group/textarea relative flex w-full flex-col rounded-[var(--radius-lg)] bg-[var(--surface-elevated)] pb-2.5",
           "ring-1 ring-inset ring-border/60 transition duration-200 ease-out",
           "hover:[&:not(:focus-within)]:bg-[var(--surface-subtle)]",
           "has-[[disabled]]:pointer-events-none has-[[disabled]]:bg-[var(--surface-subtle)] has-[[disabled]]:ring-transparent",

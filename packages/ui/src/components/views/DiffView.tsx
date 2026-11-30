@@ -216,7 +216,7 @@ export const DiffView: React.FC<DiffViewProps> = ({
     return (
       <div className={cn('flex min-w-0 flex-1 min-h-0 h-full', flushContent ? 'gap-0' : 'gap-3 px-3 pb-3 pt-2')}>
         {showFileSidebar && (
-          <section className="hidden lg:flex w-72 flex-col rounded-xl border border-border/60 bg-background/70 overflow-hidden">
+          <section className="hidden lg:flex w-72 flex-col rounded-lg border border-border/60 bg-background/70 overflow-hidden">
             <div className="flex items-center justify-between px-3 py-1.5 border-b border-border/40">
               <span className="typography-ui-header font-semibold text-foreground">{"Files"}</span>
               <span className="typography-meta text-muted-foreground">{changedFiles.length}</span>

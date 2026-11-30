@@ -156,7 +156,7 @@ const ToolScrollableTextOutput: React.FC<{
 
     if (jsonResult.isJson) {
         return (
-            <div className="tool-output-surface relative p-2 rounded-xl w-full min-w-0">
+            <div className="tool-output-surface relative p-2 rounded-lg w-full min-w-0">
                 <div className="absolute right-2 top-2 z-10 flex items-center gap-1">
                     <Button
                         variant="ghost"
@@ -393,7 +393,7 @@ export const ToolExpandedContent: React.FC<ToolExpandedContentProps> = React.mem
 
             return (
                 <div
-                    className="tool-output-surface rounded-xl border p-2 space-y-2"
+                    className="tool-output-surface rounded-lg border p-2 space-y-2"
                     style={{
                         borderColor: 'var(--status-error-border)',
                         backgroundColor: 'var(--status-error-background)',
@@ -453,7 +453,7 @@ export const ToolExpandedContent: React.FC<ToolExpandedContentProps> = React.mem
                 return (
                     <div>
                         <div className="typography-meta font-medium text-muted-foreground mb-1">{"Error:"}</div>
-                        <div className="typography-meta p-2 rounded-xl border" style={{
+                        <div className="typography-meta p-2 rounded-lg border" style={{
                             backgroundColor: 'var(--status-error-background)',
                             color: 'var(--status-error)',
                             borderColor: 'var(--status-error-border)',
@@ -599,7 +599,7 @@ export const ToolExpandedContent: React.FC<ToolExpandedContentProps> = React.mem
             return (
                 <div className="oc-tool-expanded-body relative pr-2 pb-2 pt-2 space-y-2 pl-4">
                     <div className="typography-meta font-medium text-subtle-foreground mb-1">{"Error:"}</div>
-                    <div className="typography-meta p-2 rounded-xl border" style={{
+                    <div className="typography-meta p-2 rounded-lg border" style={{
                         backgroundColor: 'var(--status-error-background)',
                         color: 'var(--status-error)',
                         borderColor: 'var(--status-error-border)',
@@ -688,7 +688,7 @@ export const ToolExpandedContent: React.FC<ToolExpandedContentProps> = React.mem
                     {state.status === 'error' && 'error' in state && (
                         <div>
                             <div className="typography-meta font-medium text-subtle-foreground mb-1">{"Error:"}</div>
-                            <div className="typography-meta p-2 rounded-xl border" style={{
+                            <div className="typography-meta p-2 rounded-lg border" style={{
                                 backgroundColor: 'var(--status-error-background)',
                                 color: 'var(--status-error)',
                                 borderColor: 'var(--status-error-border)',

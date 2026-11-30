@@ -89,6 +89,20 @@ export const configurableThinkingLevels = (
   return modelHasConfigurableThinking(levels) ? levels : [];
 };
 
+/**
+ * Status color for a thinking level: low/minimal blue, medium/high orange,
+ * xhigh/max red. Returns `undefined` for off/unset (caller falls back to the
+ * default muted color) and for unknown levels (caller falls back to the
+ * thinking accent).
+ */
+export const thinkingLevelColor = (level: string | undefined): string | undefined => {
+  if (!level || level === 'off') return undefined;
+  if (level === 'minimal' || level === 'low') return 'var(--status-info)';
+  if (level === 'medium' || level === 'high') return 'var(--status-warning)';
+  if (level === 'xhigh' || level === 'max') return 'var(--status-error)';
+  return 'var(--thinking-icon)';
+};
+
 export const thinkingLevelLabel = (level: string | undefined): string => {
   if (!level) return 'Default';
   if (isPiThinkingLevel(level)) return PI_THINKING_LEVEL_LABELS[level];

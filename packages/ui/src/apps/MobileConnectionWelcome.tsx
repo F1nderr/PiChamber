@@ -183,9 +183,9 @@ export const MobileConnectionWelcome: React.FC<{
         {notice ? (
           <div
             role="status"
-            className="flex w-full items-center gap-3 rounded-[18px] border border-[color-mix(in_srgb,var(--status-warning)_35%,transparent)] bg-[color-mix(in_srgb,var(--status-warning)_10%,transparent)] px-3.5 py-3"
+            className="flex w-full items-center gap-3 rounded-xl border border-[color-mix(in_srgb,var(--status-warning)_35%,transparent)] bg-[color-mix(in_srgb,var(--status-warning)_10%,transparent)] px-3.5 py-3"
           >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-[12px] bg-[color-mix(in_srgb,var(--status-warning)_16%,transparent)] text-[var(--status-warning)]">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--status-warning)_16%,transparent)] text-[var(--status-warning)]">
               <Icon name={notice.kind === 'auth-expired' ? 'lock' : 'cloud-off'} className="size-[18px]" />
             </span>
             <p className="min-w-0 flex-1 typography-small text-foreground">
@@ -198,8 +198,8 @@ export const MobileConnectionWelcome: React.FC<{
 
         {pendingConnection ? (
           <form className="flex w-full flex-col gap-3" onSubmit={handlePasswordSubmit}>
-            <div className="flex items-center gap-3 rounded-[18px] border border-border/70 bg-surface-elevated px-3.5 py-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-[12px] bg-interactive-hover text-foreground">
+            <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-surface-elevated px-3.5 py-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-interactive-hover text-foreground">
                 <Icon name="lock" className="size-[18px]" />
               </span>
               <div className="min-w-0 text-left">

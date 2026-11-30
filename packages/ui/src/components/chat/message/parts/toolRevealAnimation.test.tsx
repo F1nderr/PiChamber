@@ -138,7 +138,7 @@ describe('thinking block arrival', () => {
       <ReasoningTimelineBlock {...block(false)} />,
     );
     expect(markup).not.toContain('oc-step-in');
-    expect(markup).toContain('color:color-mix(in srgb, var(--tools-title) 72%, var(--tools-description))');
+    expect(markup).toContain('color:var(--thinking-title)');
     expect(markup).not.toContain('oc-shimmer-verb');
   });
 });

@@ -5,6 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { dropdownMenuPopupClass } from '@/components/ui/dropdown-menu.styles';
 import {
   nearestDiscreteIndex,
+  thinkingLevelColor,
   thinkingLevelLabel,
 } from '@/lib/pi/thinking';
 import type { PiThinkingLevel } from '@/lib/pi/types';
@@ -39,6 +40,7 @@ function WidthReservedText({
   className,
   truncateAt,
   reserve = true,
+  style,
 }: {
   options: ReadonlyArray<PiThinkingLevel | undefined>;
   value: string;
@@ -47,6 +49,7 @@ function WidthReservedText({
   truncateAt?: number;
   /** Size to the longest option. Off, it hugs the current label. */
   reserve?: boolean;
+  style?: React.CSSProperties;
 }) {
   const truncate = (label: string) => {
     if (truncateAt == null || label.length <= truncateAt) return label;
@@ -55,7 +58,7 @@ function WidthReservedText({
   return (
     // `minmax(0, 1fr)` lets the column shrink with the control, so a squeezed
     // label truncates with an ellipsis instead of being clipped.
-    <span className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] justify-items-start', className)}>
+    <span className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] justify-items-start', className)} style={style}>
       {reserve ? options.map((option) => (
         <span
           key={optionKey(option)}
@@ -92,6 +95,7 @@ function ThinkingLevelSlider({
   const maxIndex = Math.max(0, options.length - 1);
   const fraction = maxIndex === 0 ? 0 : selectedIndex / maxIndex;
   const displayFraction = dragFraction !== null ? dragFraction : fraction;
+  const levelColor = thinkingLevelColor(displayValue) ?? 'var(--thinking-icon)';
   const valueText = thinkingLevelLabel(options[selectedIndex]);
   const draggingPointerIdRef = React.useRef<number | null>(null);
   const valueRef = React.useRef(value);
@@ -214,8 +218,9 @@ function ThinkingLevelSlider({
       <div className="relative h-8">
         <div className="absolute inset-x-0 top-1/2 h-5 -translate-y-1/2 rounded-full bg-muted" />
         <div
-          className="absolute left-0 top-1/2 h-5 -translate-y-1/2 rounded-full bg-primary"
+          className="absolute left-0 top-1/2 h-5 -translate-y-1/2 rounded-full"
           style={{
+            backgroundColor: levelColor,
             width: `calc(${TRACK_INSET_PX}px + (100% - ${TRACK_INSET_PX * 2}px) * ${displayFraction})`,
           }}
         />
@@ -312,8 +317,10 @@ export function ThinkingLevelControl({
 }) {
   const [open, setOpen] = React.useState(false);
   const displayLabel = thinkingLevelLabel(value);
-  const isDefault = !value;
-  const colorClass = isDefault ? 'text-muted-foreground' : 'text-foreground';
+  const levelColor = thinkingLevelColor(value);
+  const isDefault = !levelColor;
+  const colorClass = isDefault ? 'text-muted-foreground' : undefined;
+  const colorStyle = levelColor ? { color: levelColor } : undefined;
   const labelOptions = thinkingOptions(levels, true);
   const variantTruncateAt = isMobile ? 10 : undefined;
 
@@ -332,7 +339,7 @@ export function ThinkingLevelControl({
       )}
       aria-label={`Thinking: ${displayLabel}`}
     >
-      <Icon name="brain-ai-3" className={cn(iconSize, 'flex-shrink-0', colorClass)} />
+      <Icon name="brain-ai-3" className={cn(iconSize, 'flex-shrink-0', colorClass)} style={colorStyle} />
       {/* The label keeps the longest option's width only while the slider is
           open, so the popover stays put while dragging; closed, it hugs the
           label so controls after it (plugin toggles) keep an even gap. */}
@@ -350,6 +357,7 @@ export function ThinkingLevelControl({
           !compact && isDesktop && 'max-w-[180px]',
           colorClass,
         )}
+        style={colorStyle}
       />
     </button>
   );

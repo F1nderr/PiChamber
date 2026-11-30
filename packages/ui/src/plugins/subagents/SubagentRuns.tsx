@@ -111,7 +111,7 @@ export function SubagentRunCard({ run, onOpen }: { run: SubagentRun; onOpen?: ()
       </span>
     </>
   );
-  const cardClass = 'flex min-w-0 flex-col rounded-xl border border-border/60 bg-[var(--surface-elevated)] text-left';
+  const cardClass = 'flex min-w-0 flex-col rounded-lg border border-border/60 bg-[var(--surface-elevated)] text-left';
   if (!onOpen) return <div role="group" className={cardClass} aria-label={label}>{body}</div>;
   return (
     <button

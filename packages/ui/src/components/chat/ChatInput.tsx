@@ -749,8 +749,7 @@ const ChatInputComponent: React.FC<ChatInputProps> = ({
   );
   const isInlineComposer =
     !isMobile && !isComposerExpanded && !isDesktopStackedComposer;
-  const chatInputRadius =
-    isMobile || isDesktopStackedComposer ? "1.5rem" : "9999px";
+  const chatInputRadius = "0.5rem";
   const useCompactChatPlaceholder = isMobile || isNarrowComposer;
 
   React.useEffect(() => {
@@ -2715,9 +2714,12 @@ const ChatInputComponent: React.FC<ChatInputProps> = ({
                   isDesktopStackedComposer &&
                     !isComposerExpanded &&
                     "min-h-[6rem]",
-                  // No border: the fill and shadow set it off from the page.
-                  "shadow-[0_0_0_1px_rgb(0_0_0_/_0.03),0_6px_20px_-6px_rgb(0_0_0_/_0.16)]",
+                  // A hairline border plus a soft fill set the composer off
+                  // from the page; the ring reinforces focus.
+                  "border border-[var(--interactive-border)]",
+                  "shadow-[0_2px_12px_-4px_rgb(0_0_0_/_0.25)]",
                   "focus-within:ring-1",
+                  "focus-within:border-[var(--interactive-border-hover)]",
                   inputMode === "shell"
                     ? "focus-within:ring-[color:color-mix(in_srgb,var(--status-info)_45%,transparent)]"
                     : "focus-within:ring-primary/30",
@@ -3003,8 +3005,8 @@ const ChatInputComponent: React.FC<ChatInputProps> = ({
                                 : isInlineComposer
                                   ? undefined
                                   : attachedFiles.length > 0
-                                    ? "pt-1.5 pb-2"
-                                    : "pt-3 pb-2",
+                                    ? "pt-1.5 pb-1.5"
+                                    : "pt-2.5 pb-2",
                             "typography-markdown md:typography-ui-label",
                             inputMode === "shell" && "font-mono",
                           )}

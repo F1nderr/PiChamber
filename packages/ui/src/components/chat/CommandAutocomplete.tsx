@@ -279,7 +279,7 @@ export const CommandAutocomplete = React.forwardRef<
     return (
       <div
         ref={containerRef}
-        className="absolute bottom-full left-0 z-[100] mb-2 flex max-h-60 min-w-0 w-full max-w-[450px] flex-col overflow-hidden rounded-xl border border-border/80 bg-[var(--surface-elevated)] text-[var(--surface-elevated-foreground)] shadow-none"
+        className="absolute bottom-full left-0 z-[100] mb-2 flex max-h-60 min-w-0 w-full max-w-[450px] flex-col overflow-hidden rounded-lg border border-border/80 bg-[var(--surface-elevated)] text-[var(--surface-elevated-foreground)] shadow-none"
         style={
           mobileMaxHeight !== undefined
             ? { ...style, maxHeight: mobileMaxHeight }
@@ -408,7 +408,7 @@ export const CommandAutocomplete = React.forwardRef<
   return (
     <div
       ref={containerRef}
-      className="absolute bottom-full left-0 z-[100] flex max-h-80 min-w-0 w-full max-w-[520px] flex-col overflow-hidden rounded-xl border border-border/80 bg-[var(--surface-elevated)] text-[var(--surface-elevated-foreground)] shadow-lg"
+      className="absolute bottom-full left-0 z-[100] flex max-h-80 min-w-0 w-full max-w-[520px] flex-col overflow-hidden rounded-lg border border-border/80 bg-[var(--surface-elevated)] text-[var(--surface-elevated-foreground)] shadow-lg"
       style={
         mobileMaxHeight !== undefined
           ? { ...style, maxHeight: mobileMaxHeight }

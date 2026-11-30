@@ -1864,7 +1864,7 @@ export const FilesView: React.FC<FilesViewProps> = ({ mode = 'full', chrome = 'd
                {treePanel}
              </div>
            )}
-           <div className="flex-1 min-h-0 min-w-0 overflow-hidden rounded-xl border border-border/60 bg-background">
+           <div className="flex-1 min-h-0 min-w-0 overflow-hidden rounded-lg border border-border/60 bg-background">
              {fileViewer}
            </div>
          </div>

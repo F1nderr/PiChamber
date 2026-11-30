@@ -501,7 +501,7 @@ export const CommandPalette: React.FC = () => {
       <DialogContent
         showCloseButton={false}
         className={cn(
-          'w-full max-w-xl gap-0 self-start overflow-hidden rounded-2xl p-0',
+          'w-full max-w-xl gap-0 self-start overflow-hidden rounded-xl p-0',
           // Same frame as the Add folder palette: anchored near the top, so a
           // longer result list only moves the bottom edge.
           'mt-[max(env(safe-area-inset-top),0.25rem)] max-h-[calc(100%-0.5rem)] sm:mt-[10vh] sm:max-h-[80vh]',

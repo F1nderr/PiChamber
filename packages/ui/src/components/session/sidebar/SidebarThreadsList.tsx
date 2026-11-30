@@ -98,7 +98,7 @@ const DropZone: React.FC<{
       ref={setNodeRef}
       data-shelf-drop={target}
       className={cn(
-        'rounded-xl transition-colors',
+        'rounded-lg transition-colors',
         dragging && 'outline outline-1 -outline-offset-1 outline-transparent',
         dragging && isOver && 'bg-interactive-hover outline-[var(--interactive-border)]',
         className,
@@ -325,7 +325,7 @@ const SidebarThreadsListComponent: React.FC<SidebarThreadsListProps> = ({
             {dragging ? (
               <div
                 style={{ width: dragging.width ? `${dragging.width}px` : 'auto' }}
-                className="pointer-events-none flex items-center rounded-xl border border-[var(--interactive-border)] bg-[var(--surface-elevated)] px-3 py-2"
+                className="pointer-events-none flex items-center rounded-lg border border-[var(--interactive-border)] bg-[var(--surface-elevated)] px-3 py-2"
               >
                 <div className="min-w-0 flex-1 truncate typography-ui-label text-foreground">{dragging.title}</div>
               </div>

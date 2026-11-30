@@ -49,7 +49,7 @@ export const SettingsWindow: React.FC<SettingsWindowProps> = ({ open, onOpenChan
             className={cn(
               'relative pointer-events-auto',
               'w-[92vw] max-w-[1120px] h-[84vh] max-h-[900px]',
-              'rounded-2xl border border-border/80 shadow-2xl overflow-hidden origin-center',
+              'rounded-xl border border-border/80 shadow-2xl overflow-hidden origin-center',
               'bg-sidebar',
               'transition-all duration-150 ease-out',
               'data-[starting-style]:opacity-0 data-[starting-style]:scale-[0.98]',

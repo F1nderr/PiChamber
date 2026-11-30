@@ -59,7 +59,7 @@ const PILL_OFF = 'bg-transparent text-subtle-foreground hover:bg-interactive-hov
 /** A cycle or action has no off state: it reads like the footer's model and thinking controls. */
 const PILL_NEUTRAL = 'bg-transparent text-muted-foreground hover:bg-interactive-hover hover:text-foreground';
 const PILL_BASE = cn(
-    'flex min-w-0 shrink-0 items-center justify-center gap-1.5 rounded-full transition-colors',
+    'flex min-w-0 shrink-0 items-center justify-center gap-1.5 rounded-md transition-colors',
     'focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--interactive-focus-ring)]',
 );
 

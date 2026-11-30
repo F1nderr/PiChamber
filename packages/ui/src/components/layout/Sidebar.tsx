@@ -4,7 +4,7 @@ import { ErrorBoundary } from '../ui/ErrorBoundary';
 import { useUIStore } from '@/stores/useUIStore';
 import { usePanelSlide } from './usePanelSlide';
 
-const SIDEBAR_CONTENT_WIDTH = 280;
+const SIDEBAR_CONTENT_WIDTH = 320;
 const SIDEBAR_MIN_WIDTH = 280;
 const SIDEBAR_MAX_WIDTH = 500;
 

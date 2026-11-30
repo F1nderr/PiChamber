@@ -2,15 +2,14 @@
   "metadata": {
     "id": "pichamber-light",
     "name": "PiChamber",
-    "description": "The PiChamber signature - crisp white surfaces with neutral typography and clean accents, inspired by Comet (light variant)",
+    "description": "The PiChamber signature - crisp white surfaces with neutral typography and violet/cyan accents",
     "author": "PiChamber",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "variant": "light",
     "tags": [
       "light",
       "brand",
-      "neutral",
-      "comet"
+      "neutral"
     ]
   },
   "colors": {
@@ -23,23 +22,23 @@
       "emphasis": "#0a0a0d"
     },
     "surface": {
-      "background": "#fcfcfd",
+      "background": "#f5f5f7",
       "foreground": "#2d2d34",
-      "muted": "#f3f3f6",
+      "muted": "#ededf1",
       "mutedForeground": "#5c5c69",
       "elevated": "#ffffff",
       "elevatedForeground": "#2d2d34",
       "overlay": "#00000015",
-      "subtle": "#eaeaf0"
+      "subtle": "#e2e2e8"
     },
     "interactive": {
-      "border": "#d8d8e0",
-      "borderHover": "#bcbccb",
-      "borderFocus": "#4f46e5",
-      "selection": "#00000014",
+      "border": "#d5d5dd",
+      "borderHover": "#b8b8c4",
+      "borderFocus": "#7c3aed",
+      "selection": "#00000012",
       "selectionForeground": "#2d2d34",
-      "focus": "#4f46e5",
-      "focusRing": "#4f46e530",
+      "focus": "#7c3aed",
+      "focusRing": "#7c3aed30",
       "cursor": "#2d2d34",
       "hover": "#00000008",
       "active": "#00000010"
@@ -57,27 +56,27 @@
       "successForeground": "#ffffff",
       "successBackground": "#05966914",
       "successBorder": "#05966935",
-      "info": "#4f46e5",
+      "info": "#0284c7",
       "infoForeground": "#ffffff",
-      "infoBackground": "#4f46e514",
-      "infoBorder": "#4f46e535"
+      "infoBackground": "#0284c714",
+      "infoBorder": "#0284c735"
     },
     "pr": {
       "open": "#059669",
       "draft": "#686875",
       "blocked": "#d97706",
-      "merged": "#6366f1",
+      "merged": "#7c3aed",
       "closed": "#dc2626"
     },
     "syntax": {
       "base": {
-        "background": "#f3f3f6",
+        "background": "#ededf1",
         "foreground": "#2d2d34",
         "comment": "#686875",
         "keyword": "#435278",
         "string": "#0f5b41",
         "number": "#7c451e",
-        "function": "#4450b0",
+        "function": "#0369a1",
         "variable": "#2d2d34",
         "type": "#7c451e",
         "operator": "#2d2d34"
@@ -87,8 +86,8 @@
         "stringEscape": "#8d2f58",
         "keywordImport": "#8d2f58",
         "storageModifier": "#435278",
-        "functionCall": "#4450b0",
-        "method": "#4450b0",
+        "functionCall": "#0369a1",
+        "method": "#0369a1",
         "variableProperty": "#7c451e",
         "variableOther": "#2d2d34",
         "variableGlobal": "#0f5b41",
@@ -108,13 +107,13 @@
         "tagAttribute": "#7c451e",
         "tagAttributeValue": "#0f5b41",
         "boolean": "#7c451e",
-        "decorator": "#4450b0",
+        "decorator": "#0369a1",
         "label": "#7c451e",
         "punctuation": "#686875",
         "macro": "#8d2f58",
         "preprocessor": "#8d2f58",
         "regex": "#0f5b41",
-        "url": "#4450b0",
+        "url": "#0369a1",
         "key": "#7c451e",
         "exception": "#dc2626"
       },
@@ -123,8 +122,8 @@
         "diffAddedBackground": "#05966918",
         "diffRemoved": "#dc2626",
         "diffRemovedBackground": "#dc262618",
-        "diffModified": "#4f46e5",
-        "diffModifiedBackground": "#4f46e514",
+        "diffModified": "#0284c7",
+        "diffModifiedBackground": "#0284c714",
         "lineNumber": "#9ca3af",
         "lineNumberActive": "#2d2d34"
       }
@@ -134,27 +133,27 @@
       "heading2": "#2d2d34",
       "heading3": "#2d2d34",
       "heading4": "#2d2d34",
-      "link": "#4f46e5",
-      "linkHover": "#3730a3",
-      "inlineCode": "#2d2d34",
+      "link": "#0369a1",
+      "linkHover": "#075985",
+      "inlineCode": "#435278",
       "inlineCodeBackground": "#00000008",
       "blockquote": "#686875",
       "blockquoteBorder": "#e2e2e8",
-      "listMarker": "#4f46e590"
+      "listMarker": "#7c3aed90"
     },
     "chat": {
       "userMessage": "#2d2d34",
-      "userMessageBackground": "#ededf2",
+      "userMessageBackground": "#e2e2ea",
       "assistantMessage": "#2d2d34",
-      "assistantMessageBackground": "#fcfcfd",
+      "assistantMessageBackground": "#f5f5f7",
       "timestamp": "#8c8c9a",
       "divider": "#e2e2e8"
     },
     "tools": {
-      "background": "#f3f3f680",
-      "border": "#d8d8e0",
+      "background": "#ededf180",
+      "border": "#d5d5dd",
       "headerHover": "#0000000d",
-      "icon": "#686875",
+      "icon": "#0284c7",
       "title": "#2d2d34",
       "description": "#686875",
       "edit": {
@@ -164,6 +163,13 @@
         "removedBackground": "#dc262620",
         "lineNumber": "#9ca3af"
       }
+    },
+    "thinking": {
+      "icon": "#7c3aed",
+      "title": "#6d28d9",
+      "summary": "#6b6880",
+      "border": "#7c3aed38",
+      "background": "#7c3aed12"
     }
   },
   "config": {

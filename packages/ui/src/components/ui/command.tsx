@@ -23,7 +23,7 @@ function Command({
         ...style,
       }}
       className={cn(
-        "flex h-full w-full flex-col overflow-hidden rounded-xl",
+        "flex h-full w-full flex-col overflow-hidden rounded-lg",
         className
       )}
       {...props}

@@ -234,7 +234,7 @@ export const renderListOutput = (output: string, options?: { unstyled?: boolean 
             <div
                 className={cn(
                     'w-full min-w-0 font-mono space-y-0.5',
-                    options?.unstyled ? null : 'p-3 bg-muted/20 rounded-xl border border-border/30'
+                    options?.unstyled ? null : 'p-3 bg-muted/20 rounded-lg border border-border/30'
                 )}
                 style={typography.tool.popup}
             >
@@ -281,7 +281,7 @@ export const renderGrepOutput = (output: string, isMobile: boolean, options?: { 
             <div
                 className={cn(
                     'space-y-2 w-full min-w-0',
-                    options?.unstyled ? null : 'p-3 bg-muted/20 rounded-xl border border-border/30'
+                    options?.unstyled ? null : 'p-3 bg-muted/20 rounded-lg border border-border/30'
                 )}
                 style={typography.tool.popup}
             >
@@ -350,7 +350,7 @@ export const renderGlobOutput = (output: string, isMobile: boolean, options?: { 
             <div
                 className={cn(
                     'space-y-2 w-full min-w-0',
-                    options?.unstyled ? null : 'p-3 bg-muted/20 rounded-xl border border-border/30'
+                    options?.unstyled ? null : 'p-3 bg-muted/20 rounded-lg border border-border/30'
                 )}
                 style={typography.tool.popup}
             >
@@ -437,7 +437,7 @@ export const renderTodoOutput = (
             <div
                 className={cn(
                     'space-y-3 w-full min-w-0',
-                    options?.unstyled ? null : 'p-3 bg-muted/20 rounded-xl border border-border/30'
+                    options?.unstyled ? null : 'p-3 bg-muted/20 rounded-lg border border-border/30'
                 )}
                 style={typography.tool.popup}
             >
@@ -537,7 +537,7 @@ export const renderWebSearchOutput = (output: string, options?: { unstyled?: boo
             <div
                 className={cn(
                     'typography-code max-w-none w-full min-w-0',
-                    options?.unstyled ? null : 'p-3 bg-muted/20 rounded-xl border border-border/20'
+                    options?.unstyled ? null : 'p-3 bg-muted/20 rounded-lg border border-border/20'
                 )}
                 style={typography.tool.popup}
             >

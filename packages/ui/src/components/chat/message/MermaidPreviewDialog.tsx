@@ -336,7 +336,7 @@ export const MermaidPreviewDialog: React.FC<{
 
               {status === 'error' && (
                 <div
-                  className="rounded-xl border p-3 space-y-3"
+                  className="rounded-lg border p-3 space-y-3"
                   style={{
                     backgroundColor: 'var(--status-error-background)',
                     borderColor: 'var(--status-error-border)',

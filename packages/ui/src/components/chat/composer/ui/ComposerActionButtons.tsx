@@ -70,10 +70,10 @@ export const ComposerActionButtons = React.memo(function ComposerActionButtons(p
                 // Ready to send, it fills like the other finishing actions, so
                 // a sendable draft is obvious at a glance; otherwise a faint glyph.
                 ready
-                    ? 'rounded-full bg-[var(--primary-base)] text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)]'
+                    ? 'rounded-lg bg-[var(--primary-base)] text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)]'
                     : 'opacity-30',
                 // A shell command runs rather than sends, and the button says so.
-                isShellMode && !isSending && 'w-auto gap-1 rounded-full px-2.5 typography-ui-label font-medium',
+                isShellMode && !isSending && 'w-auto gap-1 rounded-lg px-2.5 typography-ui-label font-medium',
                 isSending && 'animate-pulse'
             )}
             aria-label={isSending ? "Creating session…" : disabledReason || (isShellMode ? "Run command" : "Send message")}

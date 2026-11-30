@@ -211,7 +211,7 @@ function ChoiceView({
         {status ? <span className="typography-micro text-subtle-foreground">{status}</span> : null}
       </header>
 
-      <figure className="overflow-hidden rounded-xl border border-border/60 bg-background" data-choice={shown.id}>
+      <figure className="overflow-hidden rounded-lg border border-border/60 bg-background" data-choice={shown.id}>
         <div className="flex h-11 items-center gap-2 border-b border-border/60 pl-2 pr-1.5">
           <div
             role="group"

@@ -156,7 +156,7 @@ export const FilesTreePanel: React.FC<FilesTreePanelProps> = ({
         'flex min-h-0 flex-col overflow-hidden',
         isMobile
           ? 'h-full w-full bg-background'
-          : 'h-full rounded-xl border border-border/60 bg-background/70',
+          : 'h-full rounded-lg border border-border/60 bg-background/70',
       )}
     >
       <div className={cn('flex flex-col gap-2 py-2', isMobile ? 'px-3' : 'px-2')}>

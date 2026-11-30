@@ -123,7 +123,7 @@ export const ExtensionStatusStrip: React.FC<{ sessionId?: string | null }> = ({ 
         )}
       </div>
       {isMobile && mobileExpanded && (
-        <div className="max-h-60 overflow-y-auto rounded-xl border border-border/80 bg-card p-2 shadow-md">
+        <div className="max-h-60 overflow-y-auto rounded-lg border border-border/80 bg-card p-2 shadow-md">
           <ExtensionsSurface sessionId={activeSessionId} className="h-auto" />
         </div>
       )}

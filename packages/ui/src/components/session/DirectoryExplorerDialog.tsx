@@ -637,7 +637,7 @@ export const DirectoryExplorerDialog: React.FC<DirectoryExplorerDialogProps> = (
         showCloseButton={false}
         initialFocus={isTouchLayout ? false : inputRef}
         className={cn(
-          'group/palette w-full max-w-xl gap-0 self-start overflow-hidden rounded-2xl p-0',
+          'group/palette w-full max-w-xl gap-0 self-start overflow-hidden rounded-xl p-0',
           // Anchored near the top: when the list grows, only the bottom edge moves.
           'mt-[max(env(safe-area-inset-top),0.25rem)] max-h-[calc(100%-0.5rem)] sm:mt-[10vh] sm:max-h-[80vh]',
         )}

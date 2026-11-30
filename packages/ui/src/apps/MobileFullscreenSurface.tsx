@@ -173,7 +173,7 @@ export const MobileFullscreenSurface: React.FC<MobileFullscreenSurfaceProps> = (
       className={cn(
         'flex flex-col bg-background text-foreground',
         isDialog
-          ? 'h-[min(88dvh,860px)] w-full max-w-[720px] overflow-hidden rounded-2xl border border-border/70 shadow-[0_24px_64px_rgb(0_0_0_/_0.32)]'
+          ? 'h-[min(88dvh,860px)] w-full max-w-[720px] overflow-hidden rounded-xl border border-border/70 shadow-[0_24px_64px_rgb(0_0_0_/_0.32)]'
           : 'oc-keyboard-inset-surface fixed inset-0 z-50',
       )}
       style={isDialog ? {
