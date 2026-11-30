@@ -2,12 +2,12 @@
  * The composer's chrome around the editor.
  *
  * Desktop (except mini-chat) uses a stacked card: editor on top, attachments
- * and model picker (with thinking after the model name) on the left of the
- * footer, send on the right. Mini-chat keeps a one-line pill with the model
- * picker under the composer. Dedicated mobile keeps a stacked footer so the
- * send control stays reachable with one thumb, with the attach button
- * immediately to the left of the model and variant pickers in that footer.
- * The mobile attach button opens the shared native picker directly.
+ * on the left of the footer, and the model picker (with thinking after the
+ * model name), plugin toggles and send on the right. Mini-chat keeps a one-line
+ * pill with the model picker under the composer. Dedicated mobile keeps a
+ * stacked footer so the send control stays reachable with one thumb, with the
+ * attach button immediately to the left of the model and variant pickers in
+ * that footer. The mobile attach button opens the shared native picker directly.
  * Plugin toggles (`composer.toggles`) follow the model controls in the
  * stacked footer and sit beside Send on phones; the one-line mini-chat pill
  * has no room.
@@ -202,9 +202,12 @@ export function ComposerFooter(props: ComposerFooterProps) {
                 )}
                 data-chat-input-footer="true"
             >
-                {/* Grows only for plugin toggles, which need the free space to measure. */}
-                <div className={cn('flex min-w-0 items-center', pluginToggles ? 'flex-1' : null, footerGapClass)}>
+                <div className={cn('flex min-w-0 items-center', footerGapClass)}>
                     {attachments}
+                </div>
+                {/* Model + thinking, plugin toggles and send stay grouped at
+                    the right so the pickers travel with the send control. */}
+                <div className={cn('flex min-w-0 items-center justify-end', footerGapClass)}>
                     {leadingExtra ? (
                         <div
                             className={cn('w-max min-w-0 shrink-0', isSending && 'pointer-events-none opacity-60')}
@@ -214,8 +217,6 @@ export function ComposerFooter(props: ComposerFooterProps) {
                         </div>
                     ) : null}
                     {pluginToggles}
-                </div>
-                <div className={cn('flex flex-shrink-0 items-center', footerGapClass)}>
                     {trailingExtra}
                     {actions}
                 </div>
