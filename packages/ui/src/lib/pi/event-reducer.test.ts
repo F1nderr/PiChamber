@@ -363,6 +363,30 @@ describe("applyPiEvent", () => {
     expect(state.bySession.get("sess-1")?.lifecycle).toBe("interrupted")
   })
 
+  test("session.interrupted records the elapsed duration of the interrupted turn", () => {
+    let state = applyPiEvent(createReducerState(), baseEvent("assistant.message.start", 1, {
+      messageId: "u1", role: "user", text: "hello", startedAt: 1_000,
+    })).state
+    state = applyPiEvent(state, assistantStart(2)).state
+    state = applyPiEvent(state, baseEvent("assistant.message.delta", 3, {
+      messageId: "m1", contentIndex: 0, delta: "halfway",
+    })).state
+    state = applyPiEvent(state, baseEvent("session.interrupted", 4, {
+      reason: "user-abort", streaming: true,
+    })).state
+
+    const session = state.bySession.get("sess-1") as PiReducerSessionState
+    const message = session.messages.get("m1")
+    expect(message?.streaming).toBe(false)
+    expect(message?.error?.code).toBe("SESSION_INTERRUPTED")
+    expect(message?.durationMs).toBeGreaterThan(0)
+
+    // The turn record must carry the interruption as its end timestamp, so the
+    // settled header can say how long the turn ran instead of inventing a short one.
+    const turns = projectTurnRecords(piProjectedToRecords(projectSession(session)))
+    expect(turns.turns[0]?.durationMs).toBeGreaterThan(0)
+  })
+
   test("session.updated advances sequence without changing transcript state", () => {
     const started = applyPiEvent(createReducerState(), assistantStart())
     const updated = applyPiEvent(started.state, baseEvent("session.updated", 2, {

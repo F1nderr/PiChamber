@@ -255,11 +255,18 @@ export const reduceInterrupted = (session: PiReducerSessionState, streaming: boo
   session.lifecycle = 'interrupted';
   session.retry = undefined;
   if (!streaming) return;
+  const now = Date.now();
   for (const messageId of session.streamingMessages) {
     const message = session.messages.get(messageId);
     if (!message) continue;
     message.streaming = false;
     message.error = { code: 'SESSION_INTERRUPTED' };
+    // An interrupted turn did not finish, but it still has a real end
+    // timestamp (the interruption). Record the elapsed duration like the
+    // error path does, so the turn header can honestly say how long it ran.
+    if (message.durationMs === undefined && message.createdAt > 0) {
+      message.durationMs = Math.max(100, now - message.createdAt);
+    }
   }
   session.streamingMessages.clear();
 };
