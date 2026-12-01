@@ -8,6 +8,16 @@ const source = readFileSync(join(__dirname, 'ModelControls.tsx'), 'utf8');
 // was deleted. It does not prove restore behavior at runtime; the
 // authoritative-composer classifier behavior remains covered by
 // model-selection-sync.test.ts.
+describe('ModelControls label motion', () => {
+  test('model and thinking labels enter with the swap animation', () => {
+    // The desktop label already remounts per model via its key; both paths
+    // must carry the shared swap animation so a change reads as a smooth
+    // transition, not an instant swap.
+    expect(source).toContain('label-swap-enter');
+    expect(source).toContain('key={currentModelDisplayName}');
+  });
+});
+
 describe('ModelControls restore without historical transcript fallback', () => {
   test('removes the disabled transcript subscription without adding a new one', () => {
     expect(source).not.toContain('useSessionMessages');

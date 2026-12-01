@@ -1179,7 +1179,7 @@ export const ModelControls: React.FC<ModelControlsProps> = ({
                                             ref={modelLabelRef}
                                             key={`${currentProviderId}-${currentModelId}`}
                                             className={cn(
-                                                'model-controls__model-label overflow-hidden',
+                                                'model-controls__model-label overflow-hidden label-swap-enter',
                                                 controlTextSize,
                                                 'font-normal whitespace-nowrap text-foreground min-w-0',
                                                 'max-w-[260px]'
@@ -1279,8 +1279,9 @@ export const ModelControls: React.FC<ModelControlsProps> = ({
                                 )}
                                 <span
                                     ref={modelLabelRef}
+                                    key={currentModelDisplayName}
                                     className={cn(
-                                        'model-controls__model-label typography-meta font-normal overflow-hidden',
+                                        'model-controls__model-label typography-meta font-normal overflow-hidden label-swap-enter',
                                         keepLabels ? 'whitespace-nowrap' : 'min-w-0',
                                         !keepLabels && (isMobile ? 'max-w-[120px]' : 'max-w-[220px]'),
                                     )}

@@ -117,7 +117,7 @@ export const MobileModelPickerPanel: React.FC<MobileModelPickerPanelProps> = ({
       <div
         key={`mobile-model-${providerId}-${modelId}`}
         className={cn(
-          'border-b border-border/30 last:border-b-0',
+          'border-b border-border/30 last:border-b-0 transition-colors duration-200',
           isSelected && 'bg-interactive-selection/15 text-interactive-selection-foreground',
         )}
       >
@@ -139,7 +139,7 @@ export const MobileModelPickerPanel: React.FC<MobileModelPickerPanelProps> = ({
                   {getModelDisplayName(model)}
                 </span>
                 {isSelected ? (
-                  <Icon name="check" className="size-4 flex-shrink-0 text-primary" />
+                  <Icon name="check" className="size-4 flex-shrink-0 text-primary oc-step-in" />
                 ) : null}
               </div>
               {contextText || indicatorIcons.length > 0 ? (

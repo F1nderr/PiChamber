@@ -196,7 +196,7 @@ function DropdownMenuRadioItem({
     >
       <span className="pointer-events-none absolute right-2 flex size-3.5 items-center justify-center text-primary">
         <BaseMenu.RadioItemIndicator>
-          <Icon name="check" className="size-3" />
+          <Icon name="check" className="size-3 oc-step-in" />
         </BaseMenu.RadioItemIndicator>
       </span>
       {children}

@@ -1853,6 +1853,25 @@ input[aria-label="Terminal input"] {
   animation: agent-thinking-label-in 180ms ease-out both;
 }
 
+/* Model and thinking-level labels enter softly when their text changes
+   (the element is keyed by its text, so the run happens on the first paint
+   of the new value, not after a stale frame). Opacity + translateY only,
+   compositor-friendly, same contract as the other mount-time reveals. */
+@keyframes label-swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.label-swap-enter {
+  animation: label-swap-in 180ms ease-out both;
+}
+
 /* Running tool verb shimmer: the SAME treatment as the agent working
    animation (`AgentThinkingLoader` label) — `ShimmerGlint` over the
    `oc-shimmer-verb` host, so all "working" shimmer reads as one signal.
@@ -1996,7 +2015,8 @@ input[aria-label="Terminal input"] {
   .message-footer-enter,
   .oc-step-in,
   .agent-thinking-label-enter,
-  .agent-thinking-label-enter.pixel-loader-label {
+  .agent-thinking-label-enter.pixel-loader-label,
+  .label-swap-enter {
     animation: none;
   }
 

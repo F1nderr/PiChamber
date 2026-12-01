@@ -27,7 +27,7 @@ function LevelCheck({ selected }: { selected: boolean }) {
   return (
     <Icon
       name="check"
-      className={cn('size-3.5 shrink-0', selected ? 'text-primary' : 'opacity-0')}
+      className={cn('size-3.5 shrink-0 transition-opacity duration-200', selected ? 'text-primary' : 'opacity-0')}
       aria-hidden="true"
     />
   );
@@ -171,10 +171,11 @@ export function ThinkingLevelControl({
       )}
       aria-label={`Thinking: ${displayLabel}`}
     >
-      <Icon name="brain-ai-3" className={cn(iconSize, 'flex-shrink-0', colorClass)} style={colorStyle} />
+      <Icon name="brain-ai-3" className={cn(iconSize, 'flex-shrink-0 transition-colors duration-200', colorClass)} style={colorStyle} />
       <span
+        key={displayLabel}
         className={cn(
-          'model-controls__variant-label min-w-0 truncate',
+          'model-controls__variant-label min-w-0 truncate label-swap-enter',
           textSize,
           'font-normal',
           keepLabel ? 'whitespace-nowrap' : null,

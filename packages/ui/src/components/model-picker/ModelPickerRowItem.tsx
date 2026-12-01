@@ -212,7 +212,7 @@ export const ModelPickerRowItem: React.FC<ModelPickerRowItemProps> = ({
             </div>
             {count > 0 ? <span className="typography-micro text-muted-foreground flex-shrink-0">x{count}</span> : null}
             {renderRowEnd?.(entry, { isHighlighted, isSelected })}
-            {isSelected ? <Icon name="check" className="h-4 w-4 text-primary flex-shrink-0" /> : null}
+            {isSelected ? <Icon name="check" className="h-4 w-4 text-primary flex-shrink-0 oc-step-in" /> : null}
             {onToggleFavorite ? (
               <button
                 type="button"

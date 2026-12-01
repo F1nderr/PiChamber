@@ -56,6 +56,30 @@ describe('ThinkingLevelPicker list', () => {
   });
 });
 
+describe('ThinkingLevelControl motion', () => {
+  test('the trigger label animates on change and the brain icon eases its color', () => {
+    const html = renderToStaticMarkup(
+      <ThinkingLevelControl
+        levels={LEVELS as any}
+        value="high"
+        onChange={() => {}}
+        buttonHeight=""
+        iconSize=""
+        textSize=""
+      />,
+    );
+    expect(html).toContain('label-swap-enter');
+    expect(html).toContain('transition-colors duration-200');
+  });
+
+  test('the picker rows fade their check instead of snapping', () => {
+    const html = renderToStaticMarkup(
+      <ThinkingLevelPicker levels={LEVELS as any} value="medium" onChange={() => {}} />,
+    );
+    expect(html).toContain('transition-opacity duration-200');
+  });
+});
+
 describe('ThinkingLevelControl dropdown', () => {
   test('the trigger offers a dropdown with a chevron and a label', () => {
     const html = renderToStaticMarkup(
