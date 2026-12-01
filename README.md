@@ -34,6 +34,19 @@ PiChamber stays focused on the parts around the agent:
 - Pair a desktop, browser, or mobile device with one PiChamber server
 - Run the server on your own machine or a host you control
 
+## What this fork adds
+
+On top of upstream PiChamber, this fork carries a Vercel-inspired UI:
+
+![The customized chat in the bundled Vercel Night theme](docs/references/vercel-night-chat.png)
+
+- **A bundled Vercel Night theme** — near-black surfaces with blue accents, shipped as a built-in dark theme alongside the stock ones (Settings → Appearance), with contrast-checked muted and subtle text.
+- **A compact thinking dropdown** and model and thinking controls grouped on the right of the composer footer; reasoning blocks keep their child colors, and the chat column is tighter.
+- **Chat auto-follow** — the transcript follows content growth whenever you are pinned to the bottom, so replies and tool output stay in view.
+- **Live status in the scroll-to-bottom pill** — the pill shows the current working status instead of a plain jump.
+- **Interrupted turns record their elapsed duration** — a turn that stops early still reports how long it ran.
+- **Compact sidebar session rows** — denser session cards in the sidebar; the folder tree stays unchanged.
+
 ## Quick start
 
 **Desktop:** Download the latest app from [GitHub Releases](https://github.com/RyderAsKing/PiChamber/releases/latest). Linux users can choose a `.deb`, `.rpm`, Arch `.pacman` package, or portable AppImage. macOS downloads are unsigned development previews and require the manual Gatekeeper steps in the [install docs](packages/docs/content/docs/install.mdx). The desktop app starts the PiChamber server and Pi session daemon in-process, so it does not need a separate Pi CLI installation.
