@@ -487,7 +487,7 @@ function SessionNodeItemComponent(props: SessionNodeItemProps): React.ReactNode 
                 }}
                 className={cn(
                   'group relative flex cursor-pointer items-start px-3 transition-colors',
-                  isTree ? treeRowSpacingClassName : 'my-1 rounded-lg py-2.5',
+                  isTree ? treeRowSpacingClassName : 'my-0.5 rounded-lg py-1.5',
                   !rowBackground && depth > 0
                     ? 'bg-secondary/30 hover:bg-interactive-hover'
                     : !rowBackground
@@ -511,7 +511,7 @@ function SessionNodeItemComponent(props: SessionNodeItemProps): React.ReactNode 
               data-clear-on-hover={showWorkingOverlay && showQuickArchiveAction ? 'true' : undefined}
               data-working-duration={showWorkingOverlay && showActivityDuration ? 'true' : undefined}
             >
-            <div className={cn('flex min-w-0 flex-1 items-center', isTree ? treeRowGapClassName : 'gap-1.5')}>
+            <div className={cn('flex min-w-0 flex-1 items-center', isTree ? treeRowGapClassName : 'gap-1')}>
               {isTree ? (
                 // Same width as the folder header icon, so the title starts under the folder label.
                 // The working indicator is centered in it.
@@ -583,9 +583,9 @@ function SessionNodeItemComponent(props: SessionNodeItemProps): React.ReactNode 
                     e.stopPropagation();
                     handleSessionDoubleClick(session.id, sessionTitle);
                   }}
-                  className="flex min-w-0 flex-1 cursor-pointer flex-col gap-1.5 overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 text-foreground select-none"
+                  className="flex min-w-0 flex-1 cursor-pointer flex-col gap-1 overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 text-foreground select-none"
                 >
-                  <div className={cn('flex w-full min-w-0 flex-1 gap-1.5 overflow-hidden', isTree ? 'items-center' : 'items-start')}>
+                  <div className={cn('flex w-full min-w-0 flex-1 gap-1 overflow-hidden', isTree ? 'items-center' : 'items-start')}>
                     <div
                       // Titles are the content here, so full strength in every
                       // view; grey stays for labels, times, and actions.
@@ -622,7 +622,7 @@ function SessionNodeItemComponent(props: SessionNodeItemProps): React.ReactNode 
                   {/* By-folder rows are a single line: title and time only. */}
                   {!isTree && (showFolderLabel || hasBranchMeta || hasTrailingMeta) ? (
                     // Details are secondary text; put-away rows drop them a step with their titles.
-                    <div className={cn('flex w-full min-w-0 items-center justify-between gap-2 overflow-hidden typography-micro leading-4 font-normal', isPutAway ? 'text-subtle-foreground' : 'text-muted-foreground')}>
+                    <div className={cn('flex w-full min-w-0 items-center justify-between gap-1.5 overflow-hidden typography-micro leading-4 font-normal', isPutAway ? 'text-subtle-foreground' : 'text-muted-foreground')}>
                       {showFolderLabel ? (
                         <span className={cn('inline-flex min-w-0 items-center gap-1', hasTrailingMeta ? 'max-w-[60%] shrink-0' : 'flex-1')}>
                           {projectPath ? (
@@ -639,7 +639,7 @@ function SessionNodeItemComponent(props: SessionNodeItemProps): React.ReactNode 
                       {hasTrailingMeta ? (
                         <span
                           className={cn(
-                            'ml-auto flex min-w-0 items-center justify-end gap-2 overflow-hidden',
+                            'ml-auto flex min-w-0 items-center justify-end gap-1.5 overflow-hidden',
                             showFolderLabel ? 'flex-1' : 'shrink-0',
                           )}
                         >
@@ -685,7 +685,7 @@ function SessionNodeItemComponent(props: SessionNodeItemProps): React.ReactNode 
                 'absolute right-3 flex h-5 min-w-6 items-center justify-end',
                 // A tree row is one line, so its trailing status centers on the row; this also
                 // holds when touch layouts set the row's height (see mobile.css).
-                isTree ? 'top-1/2 -translate-y-1/2' : 'top-2.5',
+                isTree ? 'top-1/2 -translate-y-1/2' : 'top-1.5',
                 editingId === session.id && 'hidden',
               )}
             >
