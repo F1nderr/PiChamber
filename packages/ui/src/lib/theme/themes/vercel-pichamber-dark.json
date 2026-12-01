@@ -1,0 +1,163 @@
+{
+  "metadata": {
+    "id": "vercel-pichamber-dark",
+    "name": "Vercel Night",
+    "description": "A Vercel-inspired near-black theme with restrained blue accents, adapted for PiChamber.",
+    "version": "1.0.0",
+    "variant": "dark",
+    "tags": [
+      "dark",
+      "vercel",
+      "minimal",
+      "blue"
+    ]
+  },
+  "colors": {
+    "primary": {
+      "base": "#0674F3",
+      "hover": "#1A7FF4",
+      "active": "#2E8AF5",
+      "foreground": "#FFFFFF",
+      "muted": "#0674F380",
+      "emphasis": "#A1CDFE"
+    },
+    "surface": {
+      "background": "#000000",
+      "foreground": "#DDDDDD",
+      "muted": "#00000090",
+      "mutedForeground": "#7B7B7B",
+      "elevated": "#07070790",
+      "elevatedForeground": "#EDEDED",
+      "overlay": "#000000B3",
+      "subtle": "#060606"
+    },
+    "interactive": {
+      "border": "#FFFFFF12",
+      "borderHover": "#FFFFFF33",
+      "borderFocus": "#A1CDFE",
+      "selection": "#2C2C2C",
+      "selectionForeground": "#EDEDED",
+      "focus": "#A1CDFE",
+      "focusRing": "#A1CDFE50",
+      "cursor": "#EDEDED",
+      "hover": "#FFFFFF0F",
+      "active": "#FFFFFF1A"
+    },
+    "status": {
+      "error": "#E5484D",
+      "errorForeground": "#FFFFFF",
+      "errorBackground": "#E5484D29",
+      "errorBorder": "#E5484D73",
+      "warning": "#FFB224",
+      "warningForeground": "#101010",
+      "warningBackground": "#FFB22429",
+      "warningBorder": "#FFB22473",
+      "success": "#46A758",
+      "successForeground": "#FFFFFF",
+      "successBackground": "#46A75829",
+      "successBorder": "#46A75873",
+      "info": "#52A8FF",
+      "infoForeground": "#08111F",
+      "infoBackground": "#52A8FF29",
+      "infoBorder": "#52A8FF73"
+    },
+    "pr": {
+      "open": "#46A758",
+      "draft": "#7B7B7B",
+      "blocked": "#FFB224",
+      "merged": "#B79BD9",
+      "closed": "#E5484D"
+    },
+    "syntax": {
+      "base": {
+        "background": "#070707",
+        "foreground": "#DDDDDD",
+        "comment": "#878787",
+        "keyword": "#F75590",
+        "string": "#63C46D",
+        "number": "#F2A700",
+        "function": "#BF7AF0",
+        "variable": "#52A8FF",
+        "type": "#0AC7AC",
+        "operator": "#F75590"
+      },
+      "tokens": {
+        "variableProperty": "#0AC7AC",
+        "parameter": "#52A8FF",
+        "boolean": "#F2A700",
+        "punctuation": "#EDEDED",
+        "stringEscape": "#F2A700",
+        "tag": "#63C46D",
+        "regex": "#EDEDED"
+      },
+      "highlights": {
+        "diffAdded": "#38FC61",
+        "diffAddedBackground": "#001402",
+        "diffRemoved": "#FBC4C1",
+        "diffRemovedBackground": "#240103",
+        "diffModified": "#FDD8A4",
+        "diffModifiedBackground": "#FDD8A429",
+        "lineNumber": "#555555",
+        "lineNumberActive": "#FDFDFD"
+      }
+    },
+    "markdown": {
+      "heading1": "#EDEDED",
+      "heading2": "#DDDDDD",
+      "heading3": "#C7C7C7",
+      "heading4": "#AFAFAF",
+      "link": "#137BF4",
+      "linkHover": "#52A8FF",
+      "inlineCode": "#63C46D",
+      "inlineCodeBackground": "#080808",
+      "blockquote": "#878787",
+      "blockquoteBorder": "#FFFFFF1A",
+      "listMarker": "#0674F399",
+      "italic": "#DDDDDD",
+      "hr": "#FFFFFF12"
+    },
+    "chat": {
+      "userMessage": "#EDEDED",
+      "userMessageBackground": "#081221",
+      "assistantMessage": "#DDDDDD",
+      "assistantMessageBackground": "#000000",
+      "timestamp": "#7B7B7B",
+      "divider": "#FFFFFF1A"
+    },
+    "tools": {
+      "background": "#07070750",
+      "border": "#FFFFFF14",
+      "headerHover": "#FFFFFF0F",
+      "icon": "#878787",
+      "title": "#DDDDDD",
+      "description": "#7B7B7B",
+      "edit": {
+        "added": "#38FC61",
+        "addedBackground": "#001402",
+        "removed": "#FBC4C1",
+        "removedBackground": "#240103",
+        "lineNumber": "#555555"
+      }
+    }
+  },
+  "config": {
+    "fonts": {
+      "sans": "Inter, system-ui, sans-serif",
+      "mono": "Geist Mono, ui-monospace, SFMono-Regular, Consolas, monospace",
+      "heading": "Inter, system-ui, sans-serif"
+    },
+    "radius": {
+      "none": "0",
+      "sm": "0.25rem",
+      "md": "0.4375rem",
+      "lg": "0.5625rem",
+      "xl": "0.75rem",
+      "full": "9999px"
+    },
+    "transitions": {
+      "fast": "120ms ease",
+      "normal": "180ms ease",
+      "slow": "240ms ease"
+    }
+  }
+}

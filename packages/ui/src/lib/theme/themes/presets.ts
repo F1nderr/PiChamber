@@ -39,6 +39,7 @@ import mono_dark_Raw from './mono-dark.json';
 import mono_light_Raw from './mono-light.json';
 import vitesse_dark_dark_Raw from './vitesse-dark-dark.json';
 import vitesse_light_light_Raw from './vitesse-light-light.json';
+import vercel_pichamber_dark_Raw from './vercel-pichamber-dark.json';
 
 export const presetThemes: Theme[] = [
   fields_of_the_shire_dark_Raw as Theme,
@@ -79,4 +80,5 @@ export const presetThemes: Theme[] = [
   mono_light_Raw as Theme,
   vitesse_dark_dark_Raw as Theme,
   vitesse_light_light_Raw as Theme,
+  vercel_pichamber_dark_Raw as Theme,
 ].map((theme) => withPrColors(theme));
