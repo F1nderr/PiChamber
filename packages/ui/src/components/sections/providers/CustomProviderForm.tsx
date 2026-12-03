@@ -28,6 +28,10 @@ import {
   type ModelFieldErrors,
 } from './custom-provider-form';
 import { CustomProviderModelFields } from './CustomProviderModelFields';
+import { FindModelsDialog, type FindModelsDialogState } from './FindModelsDialog';
+import { piClient, PiRequestError } from '@/lib/pi/client';
+import { providerScope } from './providerModelHelpers';
+import { dedupeModels, mergeFindModelRows } from './find-models-form';
 
 type CustomProviderFormProps = {
   existingProviderIDs: ReadonlySet<string>;
@@ -62,6 +66,9 @@ export const CustomProviderForm: React.FC<CustomProviderFormProps> = ({
   const [modelErrors, setModelErrors] = React.useState<ModelFieldErrors[]>([]);
   const [headerErrors, setHeaderErrors] = React.useState<HeaderFieldErrors[]>([]);
   const seededEditProviderIdRef = React.useRef<string | null>(null);
+  const [findModelsOpen, setFindModelsOpen] = React.useState(false);
+  const [findModelsState, setFindModelsState] = React.useState<FindModelsDialogState>({ status: 'idle' });
+  const [selectedFindModels, setSelectedFindModels] = React.useState<Set<string>>(new Set());
 
   React.useEffect(() => {
     if (!initialValues) {
@@ -114,6 +121,51 @@ export const CustomProviderForm: React.FC<CustomProviderFormProps> = ({
       return next;
     });
   };
+
+  const handleFindModels = React.useCallback(async () => {
+    const baseUrl = form.baseURL.trim();
+    if (busy || !baseUrl) return;
+    setFindModelsState({ status: 'loading' });
+    setFindModelsOpen(true);
+    try {
+      const response = await piClient.findModels({ baseUrl, apiKey: form.apiKey }, providerScope());
+      const models = dedupeModels(response.models);
+      const existingIds = new Set(form.models.map((model) => model.modelId.trim()).filter(Boolean));
+      setSelectedFindModels(new Set(models.filter((model) => !existingIds.has(model.id)).map((model) => model.id)));
+      setFindModelsState({ status: 'ready', models });
+    } catch (error) {
+      const message = error instanceof PiRequestError
+        ? error.message
+        : 'Could not read models from the server.';
+      setFindModelsState({ status: 'error', message });
+    }
+  }, [busy, form.baseURL, form.apiKey, form.models]);
+
+  const handleToggleFindModel = (id: string, checked: boolean) => {
+    setSelectedFindModels((prev) => {
+      const next = new Set(prev);
+      if (checked) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  };
+
+  const handleConfirmFindModels = () => {
+    if (findModelsState.status !== 'ready') return;
+    const selected = findModelsState.models.filter((model) => selectedFindModels.has(model.id));
+    if (selected.length === 0) return;
+    const { models: nextModels, keptCount } = mergeFindModelRows(form.models, selected);
+    setForm({ ...form, models: nextModels });
+    setModelErrors(nextModels.map((_, index) => (index < keptCount ? (modelErrors[index] ?? {}) : {})));
+    setFindModelsOpen(false);
+    setFindModelsState({ status: 'idle' });
+    setSelectedFindModels(new Set());
+  };
+
+  const existingFindModelIds = React.useMemo(
+    () => new Set(form.models.map((model) => model.modelId.trim()).filter(Boolean)),
+    [form.models],
+  );
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -190,14 +242,27 @@ export const CustomProviderForm: React.FC<CustomProviderFormProps> = ({
           label={"Base URL"}
           info={"Provider API base URL. Must start with http:// or https://."}
         >
-          <Input
-            value={form.baseURL}
-            onChange={(event) => setField('baseURL', event.target.value)}
-            placeholder={"https://api.example.com/v1"}
-            className="h-8 rounded-md px-3 font-mono text-xs"
-            aria-invalid={Boolean(err.baseURL)}
-            aria-label={"Base URL"}
-          />
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <Input
+              value={form.baseURL}
+              onChange={(event) => setField('baseURL', event.target.value)}
+              placeholder={"https://api.example.com/v1"}
+              className="h-8 rounded-md px-3 font-mono text-xs"
+              aria-invalid={Boolean(err.baseURL)}
+              aria-label={"Base URL"}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="xs"
+              className="!font-normal shrink-0"
+              disabled={busy || !form.baseURL.trim() || findModelsState.status === 'loading'}
+              onClick={() => void handleFindModels()}
+              aria-label={"Find models"}
+            >
+              {findModelsState.status === 'loading' && findModelsOpen ? "Finding…" : "Find models"}
+            </Button>
+          </div>
           {err.baseURL ? <p className="mt-1 typography-meta text-[var(--status-error)]">{err.baseURL}</p> : null}
         </SettingsStackedField>
 
@@ -393,6 +458,24 @@ export const CustomProviderForm: React.FC<CustomProviderFormProps> = ({
               : "Save provider"}
         </Button>
       </div>
+
+      <FindModelsDialog
+        open={findModelsOpen}
+        onOpenChange={(open) => {
+          setFindModelsOpen(open);
+          if (!open) {
+            setFindModelsState({ status: 'idle' });
+            setSelectedFindModels(new Set());
+          }
+        }}
+        state={findModelsState}
+        baseUrl={form.baseURL}
+        existingIds={existingFindModelIds}
+        selected={selectedFindModels}
+        onToggle={handleToggleFindModel}
+        onConfirm={handleConfirmFindModels}
+        onRetry={() => void handleFindModels()}
+      />
     </form>
   );
 };

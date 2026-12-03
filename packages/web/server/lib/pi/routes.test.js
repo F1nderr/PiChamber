@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import express from 'express';
 
 import { projectEventFrame, registerPiRuntimeRoutes } from './routes.js';
+import { FindModelsError, FIND_MODELS_CODES } from './find-models.js';
 
 const listen = (app) => new Promise((resolve, reject) => {
   const server = app.listen(0, '127.0.0.1', () => resolve(server));
@@ -151,6 +152,80 @@ describe('Pi runtime route', () => {
   afterEach(async () => {
     await close(server);
     server = undefined;
+  });
+
+  it('reads models from a provider server through the injected reader', async () => {
+    const calls = [];
+    const app = express();
+    app.use(express.json());
+    registerPiRuntimeRoutes(app, {
+      getPiSessionDaemonRuntime: () => null,
+      findModels: async ({ baseUrl, apiKey }) => {
+        calls.push({ baseUrl, apiKey });
+        return { models: [{ id: 'm-1', inputText: true, inputImage: false }], source: 'openai-compatible' };
+      },
+    });
+    server = await listen(app);
+    const url = `http://127.0.0.1:${server.address().port}/api/pi/providers/find-models`;
+
+    const ok = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ baseUrl: 'http://localhost:9931/v1', apiKey: 'sk-x' }),
+    });
+    expect(ok.status).toBe(200);
+    await expect(ok.json()).resolves.toEqual({
+      models: [{ id: 'm-1', inputText: true, inputImage: false }],
+      source: 'openai-compatible',
+    });
+    expect(calls).toEqual([{ baseUrl: 'http://localhost:9931/v1', apiKey: 'sk-x' }]);
+
+    const missing = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    expect(missing.status).toBe(400);
+    await expect(missing.json()).resolves.toEqual({ error: { code: 'INVALID_ARGUMENT' } });
+
+    const badKey = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ baseUrl: 'http://localhost:9931/v1', apiKey: 42 }),
+    });
+    expect(badKey.status).toBe(400);
+    await expect(badKey.json()).resolves.toEqual({ error: { code: 'INVALID_ARGUMENT' } });
+    expect(calls).toHaveLength(1);
+  });
+
+  it('maps reader failures to the documented status and error code', async () => {
+    const cases = [
+      { code: FIND_MODELS_CODES.INVALID_BASE_URL, status: 400 },
+      { code: FIND_MODELS_CODES.ENV_KEY_UNSET, status: 502 },
+      { code: FIND_MODELS_CODES.UPSTREAM_UNREACHABLE, status: 502 },
+      { code: FIND_MODELS_CODES.UPSTREAM_BAD_RESPONSE, status: 502 },
+    ];
+    for (const { code, status } of cases) {
+      const app = express();
+      app.use(express.json());
+      registerPiRuntimeRoutes(app, {
+        getPiSessionDaemonRuntime: () => null,
+        findModels: async () => { throw new FindModelsError(code, 'reader failed'); },
+      });
+      const testServer = await listen(app);
+      try {
+        const response = await fetch(`http://127.0.0.1:${testServer.address().port}/api/pi/providers/find-models`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ baseUrl: 'http://localhost:9931/v1' }),
+        });
+        expect(response.status).toBe(status);
+        const body = await response.json();
+        expect(body.error).toMatchObject({ code, message: 'reader failed' });
+      } finally {
+        await close(testServer);
+      }
+    }
   });
 
   it('discards a draft session through its own route', async () => {

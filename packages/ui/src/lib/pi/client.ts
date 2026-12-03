@@ -40,6 +40,8 @@ import {
   type PiProviderSetModelsInput,
   type PiProviderAddModelInput,
   type PiProviderConfigResponse,
+  type PiFindModelsInput,
+  type PiFindModelsResponse,
   type PiProviderStatusResponse,
   type PiResourceListResponse,
   type PiResourceUpdateInput,
@@ -1035,6 +1037,16 @@ export class PiService {
       `/api/pi/providers/${encodeURIComponent(input.providerId)}/models`,
       { method: 'POST', body: input.model, ...(scope?.runtimeKey ? { runtimeKey: scope.runtimeKey } : {}) },
     );
+  }
+
+  /** Read a model list from a provider's OpenAI-compatible `/models` endpoint. */
+  async findModels(input: PiFindModelsInput, scope?: PiClientScope): Promise<PiFindModelsResponse> {
+    assertRuntimeUnchanged(scope);
+    return jsonRequest<PiFindModelsInput, PiFindModelsResponse>('/api/pi/providers/find-models', {
+      method: 'POST',
+      body: input,
+      ...(scope?.runtimeKey ? { runtimeKey: scope.runtimeKey } : {}),
+    });
   }
 
   // ----- Project sandboxes -----------------------------------------------

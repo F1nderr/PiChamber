@@ -37,6 +37,7 @@ import { normalizeOpenRequestUrl } from './session-daemon/open-request.js';
 import { createPiDaemonPool, MAIN_DAEMON_KEY, publicDaemonStreamId } from './session-daemon/daemon-pool.js';
 import { decodePiEventCursor, subscribeMergedPiEvents } from './merged-event-stream.js';
 import { registerPiSandboxRoutes } from './sandbox/sandbox-routes.js';
+import { findModelsFromBaseURL, FindModelsError, FIND_MODELS_CODES } from './find-models.js';
 import { MAX_CONTROLS_PER_SESSION, parseComposerControl } from './session-daemon/extension-controls.js';
 import { EXTENSION_COMMAND_NAME_PATTERN, parseExtensionCommandName } from './extension-commands.js';
 import {
@@ -1394,6 +1395,9 @@ export const registerPiRuntimeRoutes = (app, {
   updateJobReader = readUpdateJob,
   updateCapabilityResolver = getUpdateCapability,
   smallModelGenerator = async (input) => (await import('./small-model-generation.js')).generateWithSmallModel(input),
+  // Reads a model list from a provider's OpenAI-compatible `/models` endpoint.
+  // Injectable for tests.
+  findModels = ({ baseUrl, apiKey }) => findModelsFromBaseURL(baseUrl, { apiKey }),
   eventHeartbeatMs = 15_000,
   eventStreamMaxBufferedBytes = DEFAULT_EVENT_STREAM_MAX_BUFFERED_BYTES,
   eventStreamRetryBaseMs,
@@ -1435,7 +1439,7 @@ export const registerPiRuntimeRoutes = (app, {
   // daemon. Settings and sandbox routes stay open so the cause can be fixed,
   // and so does the event stream, which starts nothing.
   if (sandboxManager) {
-    const OPEN_WHILE_UNKNOWN = /^\/(?:ui-settings|sandbox(?:\/|$)|events(?:\/|$))/;
+    const OPEN_WHILE_UNKNOWN = /^\/(?:ui-settings|sandbox(?:\/|$)|events(?:\/|$)|providers\/find-models(?:\/|$))/;
     app.use('/api/pi', async (req, res, next) => {
       if (!sandboxManager.needsReconcile()) return next();
       try {
@@ -1697,6 +1701,34 @@ export const registerPiRuntimeRoutes = (app, {
       res.json({ directory: result.directory });
     } catch (error) {
       writeDaemonError(res, error);
+    }
+  });
+
+  app.post('/api/pi/providers/find-models', async (req, res) => {
+    const body = req.body;
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      res.status(400).json({ error: { code: 'INVALID_ARGUMENT' } });
+      return;
+    }
+    const { baseUrl, apiKey } = body;
+    if (typeof baseUrl !== 'string' || baseUrl.trim().length === 0) {
+      res.status(400).json({ error: { code: 'INVALID_ARGUMENT' } });
+      return;
+    }
+    if (apiKey !== undefined && typeof apiKey !== 'string') {
+      res.status(400).json({ error: { code: 'INVALID_ARGUMENT' } });
+      return;
+    }
+    try {
+      const result = await findModels({ baseUrl, apiKey });
+      res.json(result);
+    } catch (error) {
+      if (error instanceof FindModelsError) {
+        const status = error.code === FIND_MODELS_CODES.INVALID_BASE_URL ? 400 : 502;
+        res.status(status).json({ error: { code: error.code, message: error.message } });
+        return;
+      }
+      throw error;
     }
   });
 

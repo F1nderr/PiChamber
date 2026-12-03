@@ -93,7 +93,12 @@ export type PiErrorCode =
   | 'ASSISTANT_ERROR'
   | 'SANDBOX_UNAVAILABLE'
   | 'INVALID_SANDBOX_SETTING'
-  | 'PROJECT_NOT_FOUND';
+  | 'PROJECT_NOT_FOUND'
+  | 'INVALID_BASE_URL'
+  | 'ENV_KEY_UNSET'
+  | 'UPSTREAM_UNREACHABLE'
+  | 'UPSTREAM_ERROR'
+  | 'UPSTREAM_BAD_RESPONSE';
 
 /** A stable error object returned in response and event payloads. */
 export interface PiError {
@@ -850,6 +855,36 @@ export interface PiProviderSetModelsInput extends Omit<PiProviderModelsConfig, '
 export interface PiProviderAddModelInput {
   providerId: string;
   model: PiProviderAddModelDetails;
+}
+
+/**
+ * A model discovered on an OpenAI-compatible provider server. The browser
+ * uses these to confirm which models to add to the custom-provider form.
+ */
+export interface PiFindModelsModel {
+  /** Model id as reported by the server. */
+  id: string;
+  /** Trained context window, when the server reports one. */
+  contextWindow?: number;
+  /** Whether the model accepts text input (default true). */
+  inputText: boolean;
+  /** Whether the model accepts image input. */
+  inputImage: boolean;
+  /** Server's `owned_by` tag, when present. */
+  ownedBy?: string;
+}
+
+export interface PiFindModelsInput {
+  /** Provider base URL, e.g. `https://host/v1` or `http://localhost:8080/v1`. */
+  baseUrl: string;
+  /** Literal key or `{env:VAR_NAME}` reference, resolved server-side. */
+  apiKey?: string;
+}
+
+export interface PiFindModelsResponse {
+  models: PiFindModelsModel[];
+  /** Which endpoint family the models came from. */
+  source: 'openai-compatible';
 }
 
 // ---------------------------------------------------------------------------
