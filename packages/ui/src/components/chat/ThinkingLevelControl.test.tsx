@@ -9,7 +9,7 @@ describe('ThinkingLevelControl colors', () => {
   test('trigger icon and label use the level color when set, muted when unset', () => {
     const set = renderToStaticMarkup(
       <ThinkingLevelControl
-        levels={LEVELS as any}
+        levels={LEVELS}
         value="high"
         onChange={() => {}}
         buttonHeight=""
@@ -22,7 +22,7 @@ describe('ThinkingLevelControl colors', () => {
 
     const unset = renderToStaticMarkup(
       <ThinkingLevelControl
-        levels={LEVELS as any}
+        levels={LEVELS}
         value={undefined}
         onChange={() => {}}
         buttonHeight=""
@@ -38,7 +38,7 @@ describe('ThinkingLevelControl colors', () => {
 describe('ThinkingLevelPicker list', () => {
   test('renders Default plus every level, with the selected row marked', () => {
     const html = renderToStaticMarkup(
-      <ThinkingLevelPicker levels={LEVELS as any} value="medium" onChange={() => {}} />,
+      <ThinkingLevelPicker levels={LEVELS} value="medium" onChange={() => {}} />,
     );
     expect(html).toContain('Default');
     for (const label of ['Off', 'Minimal', 'Low', 'Medium', 'High', 'Extra high', 'Max']) {
@@ -49,7 +49,7 @@ describe('ThinkingLevelPicker list', () => {
 
   test('unset value marks Default as selected', () => {
     const html = renderToStaticMarkup(
-      <ThinkingLevelPicker levels={LEVELS as any} value={undefined} onChange={() => {}} />,
+      <ThinkingLevelPicker levels={LEVELS} value={undefined} onChange={() => {}} />,
     );
     expect(html).toContain('Default');
     expect(html).toContain('aria-pressed="true"');
@@ -60,7 +60,7 @@ describe('ThinkingLevelControl motion', () => {
   test('the trigger label animates on change and the brain icon eases its color', () => {
     const html = renderToStaticMarkup(
       <ThinkingLevelControl
-        levels={LEVELS as any}
+        levels={LEVELS}
         value="high"
         onChange={() => {}}
         buttonHeight=""
@@ -74,7 +74,7 @@ describe('ThinkingLevelControl motion', () => {
 
   test('the picker rows fade their check instead of snapping', () => {
     const html = renderToStaticMarkup(
-      <ThinkingLevelPicker levels={LEVELS as any} value="medium" onChange={() => {}} />,
+      <ThinkingLevelPicker levels={LEVELS} value="medium" onChange={() => {}} />,
     );
     expect(html).toContain('transition-opacity duration-200');
   });
@@ -84,7 +84,7 @@ describe('ThinkingLevelControl dropdown', () => {
   test('the trigger offers a dropdown with a chevron and a label', () => {
     const html = renderToStaticMarkup(
       <ThinkingLevelControl
-        levels={LEVELS as any}
+        levels={LEVELS}
         value="medium"
         onChange={() => {}}
         buttonHeight=""

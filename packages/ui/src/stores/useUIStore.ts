@@ -91,7 +91,6 @@ type EventStreamStatus =
   | 'offline'
   | 'error';
 
-const LEFT_SIDEBAR_MIN_WIDTH = 280;
 const LEFT_SIDEBAR_DEFAULT_WIDTH = 320;
 const activeMainTabByRuntime = new Map<string, MainTab>();
 

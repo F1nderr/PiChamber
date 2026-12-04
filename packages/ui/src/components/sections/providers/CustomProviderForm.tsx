@@ -66,6 +66,10 @@ export const CustomProviderForm: React.FC<CustomProviderFormProps> = ({
   const [modelErrors, setModelErrors] = React.useState<ModelFieldErrors[]>([]);
   const [headerErrors, setHeaderErrors] = React.useState<HeaderFieldErrors[]>([]);
   const seededEditProviderIdRef = React.useRef<string | null>(null);
+  // Guards against a stale find-models response: each call takes the current
+  // generation, and a completion whose generation is no longer current is
+  // dropped instead of overwriting a newer request's result.
+  const findModelsGenerationRef = React.useRef(0);
   const [findModelsOpen, setFindModelsOpen] = React.useState(false);
   const [findModelsState, setFindModelsState] = React.useState<FindModelsDialogState>({ status: 'idle' });
   const [selectedFindModels, setSelectedFindModels] = React.useState<Set<string>>(new Set());
@@ -125,15 +129,18 @@ export const CustomProviderForm: React.FC<CustomProviderFormProps> = ({
   const handleFindModels = React.useCallback(async () => {
     const baseUrl = form.baseURL.trim();
     if (busy || !baseUrl) return;
+    const generation = ++findModelsGenerationRef.current;
     setFindModelsState({ status: 'loading' });
     setFindModelsOpen(true);
     try {
       const response = await piClient.findModels({ baseUrl, apiKey: form.apiKey }, providerScope());
+      if (generation !== findModelsGenerationRef.current) return;
       const models = dedupeModels(response.models);
       const existingIds = new Set(form.models.map((model) => model.modelId.trim()).filter(Boolean));
       setSelectedFindModels(new Set(models.filter((model) => !existingIds.has(model.id)).map((model) => model.id)));
       setFindModelsState({ status: 'ready', models });
     } catch (error) {
+      if (generation !== findModelsGenerationRef.current) return;
       const message = error instanceof PiRequestError
         ? error.message
         : 'Could not read models from the server.';

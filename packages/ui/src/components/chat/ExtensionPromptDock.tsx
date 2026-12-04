@@ -840,8 +840,8 @@ export const ExtensionPromptDock: React.FC<ExtensionPromptDockProps> = ({ sessio
         tabIndex={-1}
         onKeyDown={handleKeyDown}
         // Same surface as the composer card below it (ChatInput's
-        // data-composer-card): radius, fill and shadow, no border.
-        className="relative z-40 overflow-hidden rounded-[12px] bg-[var(--surface-elevated)] shadow-[0_0_0_1px_rgb(0_0_0_/_0.03),0_6px_20px_-6px_rgb(0_0_0_/_0.16)] outline-none"
+        // data-composer-card): radius, fill, shadow and border.
+        className="relative z-40 overflow-hidden rounded-[0.5rem] border border-[var(--interactive-border)] bg-[var(--surface-elevated)] shadow-[0_2px_12px_-4px_rgb(0_0_0_/_0.25)] outline-none"
       >
         <div className="flex items-center gap-2 py-2.5 pl-4 pr-2.5">
           <button
