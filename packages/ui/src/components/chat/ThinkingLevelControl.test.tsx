@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ThinkingLevelPicker, ThinkingLevelControl } from './ThinkingLevelControl';
 
 const LEVELS = ['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'] as const;
@@ -57,26 +60,49 @@ describe('ThinkingLevelPicker list', () => {
 });
 
 describe('ThinkingLevelControl motion', () => {
-  test('the trigger label animates on change and the brain icon eases its color', () => {
-    const html = renderToStaticMarkup(
-      <ThinkingLevelControl
-        levels={LEVELS}
-        value="high"
-        onChange={() => {}}
-        buttonHeight=""
-        iconSize=""
-        textSize=""
-      />,
-    );
-    expect(html).toContain('label-swap-enter');
-    expect(html).toContain('transition-colors duration-200');
+  test("every level's label carries the tuned swap animation on the trigger", () => {
+    // Switching to any level must re-key the label so the enter animation
+    // restarts cleanly on every change (no stale-frame flicker), and the
+    // brain icon eases its color on the same tuned curve.
+    for (const value of LEVELS) {
+      const html = renderToStaticMarkup(
+        <ThinkingLevelControl
+          levels={LEVELS}
+          value={value}
+          onChange={() => {}}
+          buttonHeight=""
+          iconSize=""
+          textSize=""
+        />,
+      );
+      expect(html).toContain('thinking-level-swap-enter');
+      expect(html).toContain('transition-colors thinking-level-ease');
+    }
   });
 
-  test('the picker rows fade their check instead of snapping', () => {
+  test('the picker rows fade their check and ease their selection background', () => {
     const html = renderToStaticMarkup(
       <ThinkingLevelPicker levels={LEVELS} value="medium" onChange={() => {}} />,
     );
-    expect(html).toContain('transition-opacity duration-200');
+    expect(html).toContain('transition-opacity thinking-level-ease');
+    expect(html).toContain('transition-colors thinking-level-ease');
+  });
+
+  test('the CSS recipe is 240ms on the house ease-out curve and honors reduced motion', () => {
+    const here = dirname(fileURLToPath(import.meta.url));
+    const css = readFileSync(join(here, '../../index.css'), 'utf8');
+
+    // The label enter: slower than the shared 180ms swap, tuned decelerating
+    // curve, transform + opacity only.
+    expect(css).toContain('animation: label-swap-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;');
+    // The color/opacity transitions share the same duration and curve.
+    expect(css).toContain('transition-duration: 240ms;');
+    expect(css).toContain('transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);');
+
+    // Reduced motion: the class is defined, and also listed in the
+    // reduced-motion rule that drops the animation entirely.
+    expect(css).toContain('.thinking-level-swap-enter {');
+    expect(css).toContain('.thinking-level-swap-enter {\n    animation: none;\n  }');
   });
 });
 
