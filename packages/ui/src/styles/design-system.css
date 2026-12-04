@@ -285,6 +285,9 @@
 }
 
 @theme inline {
+  /* `font-normal` means regular text, so it follows the text weight setting. */
+  --font-weight-normal: var(--ui-regular-font-weight, 400);
+
   --radius-none: 0;
   --radius-sm: 0.25rem; /* 4px */
   --radius-md: 0.3125rem; /* 5px */

@@ -67,6 +67,8 @@ export const PiChamberVisualSettings: React.FC<PiChamberVisualSettingsProps> = (
     const setEditorFontSize = useUIStore(state => state.setEditorFontSize);
     const uiFont = useUIStore(state => state.uiFont);
     const setUiFont = useUIStore(state => state.setUiFont);
+    const uiFontWeight = useUIStore(state => state.uiFontWeight);
+    const setUiFontWeight = useUIStore(state => state.setUiFontWeight);
     const monoFont = useUIStore(state => state.monoFont);
     const setMonoFont = useUIStore(state => state.setMonoFont);
     const padding = useUIStore(state => state.padding);
@@ -480,6 +482,8 @@ export const PiChamberVisualSettings: React.FC<PiChamberVisualSettingsProps> = (
                     shouldShow={shouldShow}
                     uiFont={uiFont}
                     setUiFont={setUiFont}
+                    uiFontWeight={uiFontWeight}
+                    setUiFontWeight={setUiFontWeight}
                     monoFont={monoFont}
                     setMonoFont={setMonoFont}
                     fontSize={fontSize}

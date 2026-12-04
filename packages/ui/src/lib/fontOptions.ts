@@ -2,6 +2,15 @@ export type UiFontOption = 'inter' | 'geist-sans' | 'atkinson-hyperlegible' | 's
 
 export type MonoFontOption = 'jetbrains-mono' | 'fira-code' | 'geist-mono' | 'commit-mono' | 'source-code-pro' | 'cascadia-code' | 'roboto-mono' | 'iosevka' | 'system-mono';
 
+export const UI_FONT_WEIGHT_OPTIONS = ['regular', 'balanced', 'strong'] as const;
+
+export type UiFontWeight = (typeof UI_FONT_WEIGHT_OPTIONS)[number];
+
+/** CSS font-weight per option. `regular` (400) is the default and preserves the current appearance. */
+export const UI_FONT_WEIGHT_VALUES = { regular: 400, balanced: 450, strong: 500 } as const satisfies Record<UiFontWeight, number>;
+
+export const DEFAULT_UI_FONT_WEIGHT: UiFontWeight = 'regular';
+
 export interface FontFaceSource {
     family: string;
     packageName: string;
@@ -162,3 +171,6 @@ export const isUiFontOption = (value: unknown): value is UiFontOption =>
 
 export const isMonoFontOption = (value: unknown): value is MonoFontOption =>
     typeof value === 'string' && value in CODE_FONT_OPTION_MAP;
+
+export const isUiFontWeight = (value: unknown): value is UiFontWeight =>
+    typeof value === 'string' && value in UI_FONT_WEIGHT_VALUES;

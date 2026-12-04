@@ -131,6 +131,12 @@ const SETTINGS_SEARCH_ITEMS: readonly SettingsSearchItem[] = [
     keywords: ['font', 'text size', 'ui scale'],
   },
   {
+    id: 'appearance.interface-font-weight',
+    page: 'appearance',
+    title: "Interface font weight",
+    keywords: ['font', 'text weight', 'weight', 'bold'],
+  },
+  {
     id: 'appearance.terminal-font-size',
     page: 'appearance',
     title: "Terminal font size",

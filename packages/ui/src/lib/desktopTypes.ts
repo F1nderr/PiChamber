@@ -126,6 +126,7 @@ export type DesktopSettings = {
   terminalLoginShells?: TerminalShell[];
   editorFontSize?: number;
   uiFont?: string;
+  uiFontWeight?: string;
   monoFont?: string;
   padding?: number;
   cornerRadius?: number;

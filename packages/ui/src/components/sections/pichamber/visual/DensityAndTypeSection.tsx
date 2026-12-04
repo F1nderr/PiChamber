@@ -8,6 +8,7 @@ import {
   SETTINGS_NUMBER_UNIT_CLASS,
   SETTINGS_SELECT_SIZE,
   SETTINGS_SELECT_TRIGGER_CLASS,
+  SettingsChipGroup,
   SettingsSection,
   SettingsStackedField,
   SettingsTwoColumn,
@@ -26,15 +27,25 @@ import {
   DEFAULT_MONO_FONT,
   DEFAULT_UI_FONT,
   UI_FONT_OPTIONS,
+  UI_FONT_WEIGHT_OPTIONS,
   type MonoFontOption,
   type UiFontOption,
+  type UiFontWeight,
 } from '@/lib/fontOptions';
 import type { VisibleSetting } from './visualSettingsConstants';
+
+const UI_FONT_WEIGHT_LABELS: Record<UiFontWeight, string> = {
+  regular: 'Regular',
+  balanced: 'Balanced',
+  strong: 'Strong',
+};
 
 export interface DensityAndTypeSectionProps {
   shouldShow: (setting: VisibleSetting) => boolean;
   uiFont: UiFontOption;
   setUiFont: (font: UiFontOption) => void;
+  uiFontWeight: UiFontWeight;
+  setUiFontWeight: (weight: UiFontWeight) => void;
   monoFont: MonoFontOption;
   setMonoFont: (font: MonoFontOption) => void;
   fontSize: number;
@@ -54,6 +65,8 @@ export const DensityAndTypeSection: React.FC<DensityAndTypeSectionProps> = ({
   shouldShow,
   uiFont,
   setUiFont,
+  uiFontWeight,
+  setUiFontWeight,
   monoFont,
   setMonoFont,
   fontSize,
@@ -186,6 +199,24 @@ export const DensityAndTypeSection: React.FC<DensityAndTypeSectionProps> = ({
                   <Icon name="restart" className="h-3.5 w-3.5" />
                 </Button>
               </div>
+            </SettingsStackedField>
+          )}
+          {shouldShow('fontSize') && (
+            <SettingsStackedField
+              label={'Interface font weight'}
+              info={'Makes regular text heavier while headings keep their weight. Fonts that only have Regular and Medium, custom ones included, show Balanced as Strong.'}
+              settingsItem="appearance.interface-font-weight"
+              controlClassName="w-full"
+            >
+              <SettingsChipGroup
+                value={uiFontWeight}
+                onChange={setUiFontWeight}
+                aria-label={'Interface font weight'}
+                options={UI_FONT_WEIGHT_OPTIONS.map((weight) => ({
+                  value: weight,
+                  label: UI_FONT_WEIGHT_LABELS[weight],
+                }))}
+              />
             </SettingsStackedField>
           )}
           {shouldShow('terminalFontSize') && (

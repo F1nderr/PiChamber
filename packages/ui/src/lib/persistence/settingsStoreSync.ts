@@ -5,7 +5,7 @@ import { isTerminalShell } from '@/lib/terminalShell';
 import { isSidebarViewMode } from '@/lib/sidebarViewMode';
 import { isWallpaper, isWallpaperImageVersion } from '@/lib/wallpaper';
 import { isSessionRetentionDaysSetting } from '@/lib/sessionRetention';
-import { isUiFontOption, isMonoFontOption } from '@/lib/fontOptions';
+import { isUiFontOption, isMonoFontOption, isUiFontWeight } from '@/lib/fontOptions';
 import { sanitizeStarterRefs } from '@/lib/draftStarters';
 import { normalizeMobileKeyboardMode } from '@/lib/mobileKeyboardMode';
 import { setFilesViewShowGitignored } from '@/lib/filesViewShowGitignored';
@@ -286,6 +286,9 @@ export const applyDesktopUiPreferences = (settings: DesktopSettings): void => {
   }
   if (isUiFontOption(settings.uiFont) && settings.uiFont !== store.uiFont) {
     store.setUiFont(settings.uiFont);
+  }
+  if (isUiFontWeight(settings.uiFontWeight) && settings.uiFontWeight !== store.uiFontWeight) {
+    store.setUiFontWeight(settings.uiFontWeight);
   }
   if (isMonoFontOption(settings.monoFont) && settings.monoFont !== store.monoFont) {
     store.setMonoFont(settings.monoFont);

@@ -349,6 +349,7 @@ export const materializeAuthoritativeUiSettings = (
     terminalLoginShells: defaults.terminalLoginShells,
     editorFontSize: defaults.editorFontSize,
     uiFont: defaults.uiFont,
+    uiFontWeight: defaults.uiFontWeight,
     monoFont: defaults.monoFont,
     padding: defaults.padding,
     cornerRadius: defaults.cornerRadius,

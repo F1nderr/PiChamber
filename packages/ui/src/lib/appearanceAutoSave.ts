@@ -1,7 +1,7 @@
 import { useUIStore } from '@/stores/useUIStore';
 import { updateDesktopSettings } from '@/lib/persistence';
 import type { DesktopSettings } from '@/lib/desktop';
-import type { MonoFontOption, UiFontOption } from '@/lib/fontOptions';
+import type { MonoFontOption, UiFontOption, UiFontWeight } from '@/lib/fontOptions';
 import type { MobileKeyboardMode } from '@/lib/mobileKeyboardMode';
 import type { TerminalShell } from '@/lib/api/types';
 
@@ -26,6 +26,7 @@ type AppearanceSlice = {
   terminalLoginShells: TerminalShell[];
   editorFontSize: number;
   uiFont: UiFontOption;
+  uiFontWeight: UiFontWeight;
   monoFont: MonoFontOption;
   padding: number;
   cornerRadius: number;
@@ -63,6 +64,7 @@ export const startAppearanceAutoSave = (): (() => void) => {
     terminalLoginShells: useUIStore.getState().terminalLoginShells,
     editorFontSize: useUIStore.getState().editorFontSize,
     uiFont: useUIStore.getState().uiFont,
+    uiFontWeight: useUIStore.getState().uiFontWeight,
     monoFont: useUIStore.getState().monoFont,
     padding: useUIStore.getState().padding,
     cornerRadius: useUIStore.getState().cornerRadius,
@@ -94,6 +96,7 @@ export const startAppearanceAutoSave = (): (() => void) => {
       terminalLoginShells: state.terminalLoginShells,
       editorFontSize: state.editorFontSize,
       uiFont: state.uiFont,
+      uiFontWeight: state.uiFontWeight,
       monoFont: state.monoFont,
       padding: state.padding,
       cornerRadius: state.cornerRadius,
@@ -163,6 +166,9 @@ export const startAppearanceAutoSave = (): (() => void) => {
     }
     if (current.uiFont !== previous.uiFont) {
       diff.uiFont = current.uiFont;
+    }
+    if (current.uiFontWeight !== previous.uiFontWeight) {
+      diff.uiFontWeight = current.uiFontWeight;
     }
     if (current.monoFont !== previous.monoFont) {
       diff.monoFont = current.monoFont;

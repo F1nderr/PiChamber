@@ -6,7 +6,7 @@ import { SEMANTIC_TYPOGRAPHY, getTypographyVariable, type SemanticTypographyKey 
 import type { ShortcutCombo } from '@/lib/shortcuts';
 import type { CommandTrigger } from '@/lib/pi/command-triggers';
 import type { DraftStarterRef } from '@/lib/draftStarters';
-import { DEFAULT_MONO_FONT, DEFAULT_UI_FONT, type MonoFontOption, type UiFontOption } from '@/lib/fontOptions';
+import { DEFAULT_MONO_FONT, DEFAULT_UI_FONT, DEFAULT_UI_FONT_WEIGHT, type MonoFontOption, type UiFontOption, type UiFontWeight } from '@/lib/fontOptions';
 import { getStoredMobileKeyboardMode, type MobileKeyboardMode } from '@/lib/mobileKeyboardMode';
 import { getRuntimeKey } from '@/lib/runtime-switch';
 import { normalizeDirectoryPathKey } from '@/lib/directoryPathKey';
@@ -179,6 +179,7 @@ interface UIStore {
   terminalLoginShells: TerminalShell[];
   editorFontSize: number;
   uiFont: UiFontOption;
+  uiFontWeight: UiFontWeight;
   monoFont: MonoFontOption;
   padding: number;
   cornerRadius: number;
@@ -329,6 +330,7 @@ interface UIStore {
   setTerminalLoginShells: (shells: TerminalShell[]) => void;
   setEditorFontSize: (size: number) => void;
   setUiFont: (font: UiFontOption) => void;
+  setUiFontWeight: (weight: UiFontWeight) => void;
   setMonoFont: (font: MonoFontOption) => void;
   setPadding: (size: number) => void;
   setCornerRadius: (radius: number) => void;
@@ -467,6 +469,7 @@ export const useUIStore = create<UIStore>()(
         terminalLoginShells: [],
         editorFontSize: 13,
         uiFont: DEFAULT_UI_FONT,
+        uiFontWeight: DEFAULT_UI_FONT_WEIGHT,
         monoFont: DEFAULT_MONO_FONT,
         padding: 100,
         cornerRadius: 18,
@@ -1266,6 +1269,10 @@ export const useUIStore = create<UIStore>()(
           set({ uiFont: font });
         },
 
+        setUiFontWeight: (weight) => {
+          set({ uiFontWeight: weight });
+        },
+
         setMonoFont: (font) => {
           set({ monoFont: font });
         },
@@ -1966,6 +1973,7 @@ export const useUIStore = create<UIStore>()(
           terminalLoginShells: state.terminalLoginShells,
           editorFontSize: state.editorFontSize,
           uiFont: state.uiFont,
+          uiFontWeight: state.uiFontWeight,
           monoFont: state.monoFont,
           padding: state.padding,
           cornerRadius: state.cornerRadius,

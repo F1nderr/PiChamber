@@ -277,6 +277,19 @@ describe('Pi UI settings store', () => {
     });
   });
 
+  it('persists uiFontWeight in portable settings and drops unknown keys', async () => {
+    const { file, store } = await makeStore();
+
+    const writeResult = await store.write({ uiFontWeight: 'strong', unknownField: 'drop-me' });
+    expect(writeResult.uiFontWeight).toBe('strong');
+
+    expect((await store.read()).uiFontWeight).toBe('strong');
+    expect((await readJson(file)).uiFontWeight).toBe('strong');
+
+    await store.write({ uiFontWeight: 'regular' });
+    expect((await store.read()).uiFontWeight).toBe('regular');
+  });
+
   it('persists the input-needed notification toggle in portable settings', async () => {
     const { file, store } = await makeStore();
 

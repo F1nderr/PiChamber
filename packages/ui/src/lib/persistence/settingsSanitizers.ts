@@ -2,7 +2,7 @@ import type { DesktopSettings } from '@/lib/desktop';
 import { sanitizeStarterRefs } from '@/lib/draftStarters';
 import { isFollowUpBehavior, normalizeFollowUpBehavior } from '@/stores/messageQueueStore';
 import { isTerminalShell } from '@/lib/terminalShell';
-import { isUiFontOption, isMonoFontOption } from '@/lib/fontOptions';
+import { isUiFontOption, isMonoFontOption, isUiFontWeight } from '@/lib/fontOptions';
 import { normalizePwaName } from '@/lib/pwaKeys';
 import { isSidebarViewMode } from '@/lib/sidebarViewMode';
 import { isWallpaper, isWallpaperImageVersion } from '@/lib/wallpaper';
@@ -575,6 +575,9 @@ export const sanitizeWebSettings = (payload: unknown): DesktopSettings | null =>
   }
   if (isUiFontOption(candidate.uiFont)) {
     result.uiFont = candidate.uiFont;
+  }
+  if (isUiFontWeight(candidate.uiFontWeight)) {
+    result.uiFontWeight = candidate.uiFontWeight;
   }
   if (isMonoFontOption(candidate.monoFont)) {
     result.monoFont = candidate.monoFont;

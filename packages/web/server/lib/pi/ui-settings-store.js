@@ -43,7 +43,7 @@ const PORTABLE_FIELDS = new Set([
   'sessionAutoArchiveAfterDays', 'sessionAutoDeleteAfterDays',
   'expandedEditorToolbar',
   'wrapLinesByDefault',
-  'fontSize', 'terminalFontSize', 'editorFontSize', 'uiFont', 'monoFont', 'padding',
+  'fontSize', 'terminalFontSize', 'editorFontSize', 'uiFont', 'uiFontWeight', 'monoFont', 'padding',
   'cornerRadius', 'inputBarOffset', 'shortcutOverrides', 'commandTriggers',
   'favoriteModels', 'hiddenModels', 'collapsedModelProviders', 'recentModels',
   'recentAgents', 'recentEfforts', 'diffLayoutPreference', 'gitChangesViewMode',
