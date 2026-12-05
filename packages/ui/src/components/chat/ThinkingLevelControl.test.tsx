@@ -60,10 +60,12 @@ describe('ThinkingLevelPicker list', () => {
 });
 
 describe('ThinkingLevelControl motion', () => {
-  test("every level's label carries the tuned swap animation on the trigger", () => {
-    // Switching to any level must re-key the label so the enter animation
-    // restarts cleanly on every change (no stale-frame flicker), and the
-    // brain icon eases its color on the same tuned curve.
+  test('the trigger swaps its label in place under a width morph, never re-keyed', () => {
+    // OpenChamber's level-change mechanism: the label is not keyed by its
+    // text and carries no enter animation — the text swaps in place while
+    // the trigger's width morphs on the layout spring (useWidthMorph).
+    // overflow-hidden clips the label while the morph animates it, and the
+    // brain icon keeps easing its color on the tuned curve.
     for (const value of LEVELS) {
       const html = renderToStaticMarkup(
         <ThinkingLevelControl
@@ -75,7 +77,9 @@ describe('ThinkingLevelControl motion', () => {
           textSize=""
         />,
       );
-      expect(html).toContain('thinking-level-swap-enter');
+      expect(html).toContain('model-controls__variant-trigger');
+      expect(html).toContain('overflow-hidden');
+      expect(html).not.toContain('thinking-level-swap-enter');
       expect(html).toContain('transition-colors thinking-level-ease');
     }
   });
@@ -88,21 +92,22 @@ describe('ThinkingLevelControl motion', () => {
     expect(html).toContain('transition-colors thinking-level-ease');
   });
 
-  test('the CSS recipe is 240ms on the house ease-out curve and honors reduced motion', () => {
+  test('the level change runs on the layout spring and the swap animation is gone', () => {
     const here = dirname(fileURLToPath(import.meta.url));
+    const designCss = readFileSync(join(here, '../../styles/design-system.css'), 'utf8');
     const css = readFileSync(join(here, '../../index.css'), 'utf8');
 
-    // The label enter: slower than the shared 180ms swap, tuned decelerating
-    // curve, transform + opacity only.
-    expect(css).toContain('animation: label-swap-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;');
-    // The color/opacity transitions share the same duration and curve.
+    // The morph reads the layout spring's duration and sampled position
+    // curve from these variables (lib/motion/useSizeMorph.ts); springs.test.ts
+    // pins their values to the ported primitive.
+    expect(designCss).toContain('--oc-motion-layout-duration: 294ms;');
+    expect(designCss).toContain('--oc-motion-layout-easing: linear(');
+
+    // The keyed label swap is removed; the color/opacity transitions keep
+    // the tuned house curve.
+    expect(css).not.toContain('.thinking-level-swap-enter');
     expect(css).toContain('transition-duration: 240ms;');
     expect(css).toContain('transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);');
-
-    // Reduced motion: the class is defined, and also listed in the
-    // reduced-motion rule that drops the animation entirely.
-    expect(css).toContain('.thinking-level-swap-enter {');
-    expect(css).toContain('.thinking-level-swap-enter {\n    animation: none;\n  }');
   });
 });
 

@@ -1853,7 +1853,7 @@ input[aria-label="Terminal input"] {
   animation: agent-thinking-label-in 180ms ease-out both;
 }
 
-/* Model and thinking-level labels enter softly when their text changes
+/* Model labels enter softly when their text changes
    (the element is keyed by its text, so the run happens on the first paint
    of the new value, not after a stale frame). Opacity + translateY only,
    compositor-friendly, same contract as the other mount-time reveals. */
@@ -1872,18 +1872,11 @@ input[aria-label="Terminal input"] {
   animation: label-swap-in 180ms ease-out both;
 }
 
-/* Thinking-level selection motion: a slightly longer, tuned ease than the
-   shared 180ms label swap. 240ms on the house decelerating curve (the same
-   one the pill-tab indicator and message-footer reveal use) settles without
-   overshoot, so picking a level feels smooth and deliberate rather than
-   quick. Same compositor-friendly contract: opacity + translateY only. */
-.thinking-level-swap-enter {
-  animation: label-swap-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 /* The brain icon's color, the picker's check, and the picker rows' selection
-   background share the label's duration and curve so the whole change moment
-   eases together instead of the icon snapping while the label settles.
+   background ease on the house decelerating curve so the selection moment
+   settles smoothly. The trigger's level-change smoothness is not a label
+   animation: the label swaps in place while its width morphs on the layout
+   spring (lib/motion/useSizeMorph), matching OpenChamber.
    Tailwind's transition-colors / transition-opacity utilities supply the
    property lists; this retunes only the timing. Unlayered rules win over
    Tailwind's layered utilities, so no !important is needed. */
@@ -2036,8 +2029,7 @@ input[aria-label="Terminal input"] {
   .oc-step-in,
   .agent-thinking-label-enter,
   .agent-thinking-label-enter.pixel-loader-label,
-  .label-swap-enter,
-  .thinking-level-swap-enter {
+  .label-swap-enter {
     animation: none;
   }
 

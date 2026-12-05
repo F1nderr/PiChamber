@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { dropdownMenuPopupClass } from '@/components/ui/dropdown-menu.styles';
+import { useWidthMorph } from '@/lib/motion/useSizeMorph';
 import { thinkingLevelColor, thinkingLevelLabel } from '@/lib/pi/thinking';
 import type { PiThinkingLevel } from '@/lib/pi/types';
 import { cn } from '@/lib/utils';
@@ -151,6 +152,11 @@ export function ThinkingLevelControl({
   isDesktop?: boolean;
 }) {
   const [open, setOpen] = React.useState(false);
+  // OpenChamber's level-change mechanism: the label is not re-keyed and does
+  // not fade — its text swaps in place while the trigger's width morphs from
+  // the old size to the new one on the layout spring (see lib/motion).
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  useWidthMorph(triggerRef);
   const displayLabel = thinkingLevelLabel(value);
   const levelColor = thinkingLevelColor(value);
   const isDefault = !levelColor;
@@ -164,18 +170,19 @@ export function ThinkingLevelControl({
       className={cn(
         // Hugs the label so the chevron sits next to the text; the model
         // name beside it truncates (and scrolls) first when the footer is tight.
-        'model-controls__variant-trigger flex shrink-0 items-center gap-1.5',
+        // overflow-hidden clips the label while the width morph animates it.
+        'model-controls__variant-trigger flex shrink-0 items-center gap-1.5 overflow-hidden',
         buttonHeight,
         'cursor-pointer hover:bg-transparent hover:opacity-70',
         compact ? 'transition-opacity focus:outline-none' : 'transition-opacity',
       )}
+      ref={triggerRef}
       aria-label={`Thinking: ${displayLabel}`}
     >
       <Icon name="brain-ai-3" className={cn(iconSize, 'flex-shrink-0 transition-colors thinking-level-ease', colorClass)} style={colorStyle} />
       <span
-        key={displayLabel}
         className={cn(
-          'model-controls__variant-label min-w-0 truncate thinking-level-swap-enter',
+          'model-controls__variant-label min-w-0 truncate',
           textSize,
           'font-normal',
           keepLabel ? 'whitespace-nowrap' : null,
