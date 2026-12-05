@@ -170,8 +170,11 @@ export function ThinkingLevelControl({
       className={cn(
         // Hugs the label so the chevron sits next to the text; the model
         // name beside it truncates (and scrolls) first when the footer is tight.
-        // overflow-hidden clips the label while the width morph animates it.
-        'model-controls__variant-trigger flex shrink-0 items-center gap-1.5 overflow-hidden',
+        // min-w-max pins the box to its full content width, so the width morph
+        // animates the visual box while the layout always reserves the complete
+        // label — the label is never clipped mid-swap, and the chevron keeps its
+        // place next to the text. overflow-hidden stays as a backstop.
+        'model-controls__variant-trigger flex shrink-0 items-center gap-1.5 overflow-hidden min-w-max',
         buttonHeight,
         'cursor-pointer hover:bg-transparent hover:opacity-70',
         compact ? 'transition-opacity focus:outline-none' : 'transition-opacity',
