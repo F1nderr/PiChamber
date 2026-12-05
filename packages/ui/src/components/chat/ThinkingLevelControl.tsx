@@ -163,29 +163,29 @@ export function ThinkingLevelControl({
   const colorClass = isDefault ? 'text-muted-foreground' : undefined;
   const colorStyle = levelColor ? { color: levelColor } : undefined;
 
-  const trigger = (
-    <button
-      type="button"
-      onClick={compact ? onCompactOpen : undefined}
-      className={cn(
-        // Hugs the label so the chevron sits next to the text; the model
-        // name beside it truncates (and scrolls) first when the footer is tight.
-        // min-w-max pins the box to its full content width, so the width morph
-        // animates the visual box while the layout always reserves the complete
-        // label — the label is never clipped mid-swap, and the chevron keeps its
-        // place next to the text. overflow-hidden stays as a backstop.
-        'model-controls__variant-trigger flex shrink-0 items-center gap-1.5 overflow-hidden min-w-max',
-        buttonHeight,
-        'cursor-pointer hover:bg-transparent hover:opacity-70',
-        compact ? 'transition-opacity focus:outline-none' : 'transition-opacity',
-      )}
-      ref={triggerRef}
-      aria-label={`Thinking: ${displayLabel}`}
-    >
+  // The trigger content is rendered twice, into two elements whose sizes are
+  // deliberately independent:
+  //
+  //  1. An invisible in-flow SIZER gives the wrapper its layout width. It is
+  //     the same JSX as the button, so it reserves exactly the destination
+  //     content width (icon + label + chevron + gaps), including the
+  //     container-query `model-controls__variant-label` collapse and the
+  //     max-w clamps. Because it is in flow and the button is NOT, the
+  //     wrapper's reservation is computed by the layout engine from the
+  //     destination content on the very first frame — it can never follow the
+  //     button's animated width the way a min-w-max wrapper does.
+  //  2. The VISIBLE BUTTON is absolutely positioned out of flow, so its
+  //     WAAPI width morph (useWidthMorph) animates freely in both directions
+  //     with no min-width clamp. overflow-visible keeps the label and chevron
+  //     painted at full width even while the animated box is briefly narrower
+  //     than its content, and the label's min-w-max stops flex-shrink from
+  //     ellipsising it mid-morph.
+  const triggerContent = (
+    <>
       <Icon name="brain-ai-3" className={cn(iconSize, 'flex-shrink-0 transition-colors thinking-level-ease', colorClass)} style={colorStyle} />
       <span
         className={cn(
-          'model-controls__variant-label min-w-0 truncate',
+          'model-controls__variant-label min-w-max truncate',
           textSize,
           'font-normal',
           keepLabel ? 'whitespace-nowrap' : null,
@@ -198,29 +198,73 @@ export function ThinkingLevelControl({
         {displayLabel}
       </span>
       <Icon name="arrow-down-s" className="size-3.5 shrink-0 text-muted-foreground" />
+    </>
+  );
+
+  const wrapperClass = cn(
+    buttonHeight,
+    'model-controls__variant-wrapper relative inline-flex max-w-full shrink-0 items-center',
+  );
+
+  const sizer = (
+    <span aria-hidden="true" className="pointer-events-none invisible flex items-center gap-1.5">
+      {triggerContent}
+    </span>
+  );
+
+  const trigger = (
+    <button
+      type="button"
+      onClick={compact ? onCompactOpen : undefined}
+      className={cn(
+        // Hugs the label so the chevron sits next to the text; the model
+        // name beside it truncates (and scrolls) first when the footer is tight.
+        // Absolutely positioned over the sizer: out of the wrapper's flow, so
+        // the width morph neither clamps the layout reservation nor moves the
+        // neighbouring composer controls. overflow-visible is deliberate — the
+        // animated box is briefly narrower than its content while growing.
+        'model-controls__variant-trigger absolute left-0 top-0 flex items-center gap-1.5 overflow-visible',
+        buttonHeight,
+        'cursor-pointer hover:bg-transparent hover:opacity-70',
+        compact ? 'transition-opacity focus:outline-none' : 'transition-opacity',
+      )}
+      ref={triggerRef}
+      aria-label={`Thinking: ${displayLabel}`}
+    >
+      {triggerContent}
     </button>
   );
 
-  if (compact) return trigger;
+  if (compact) {
+    return (
+      <span className={wrapperClass}>
+        {sizer}
+        {trigger}
+      </span>
+    );
+  }
 
   return (
-    <DropdownMenu open={open} onOpenChange={setOpen}>
-      <Tooltip delayDuration={600} {...(open ? { open: false } : {})}>
-        <TooltipTrigger asChild>
-          <DropdownMenuTrigger asChild>
-            {trigger}
-          </DropdownMenuTrigger>
-        </TooltipTrigger>
-        <TooltipContent side="top" align="center">
-          <span className="typography-meta">Thinking: {displayLabel}</span>
-        </TooltipContent>
-      </Tooltip>
-      <ThinkingLevelMenuContent
-        levels={levels}
-        value={value}
-        onSelect={onChange}
-        onClose={() => setOpen(false)}
-      />
-    </DropdownMenu>
+    <span className={wrapperClass}>
+      {sizer}
+      <DropdownMenu open={open} onOpenChange={setOpen}>
+        <Tooltip delayDuration={600} {...(open ? { open: false } : {})}>
+          <TooltipTrigger asChild>
+            <DropdownMenuTrigger asChild>
+              {trigger}
+            </DropdownMenuTrigger>
+          </TooltipTrigger>
+          <TooltipContent side="top" align="center">
+            <span className="typography-meta">Thinking: {displayLabel}</span>
+          </TooltipContent>
+        </Tooltip>
+        <ThinkingLevelMenuContent
+          levels={levels}
+          value={value}
+          onSelect={onChange}
+          onClose={() => setOpen(false)}
+        />
+      </DropdownMenu>
+    </span>
   );
 }

@@ -64,8 +64,11 @@ describe('ThinkingLevelControl motion', () => {
     // OpenChamber's level-change mechanism: the label is not keyed by its
     // text and carries no enter animation — the text swaps in place while
     // the trigger's width morphs on the layout spring (useWidthMorph).
-    // overflow-hidden clips the label while the morph animates it, and the
-    // brain icon keeps easing its color on the tuned curve.
+    // overflow-visible is deliberate: while the morph animates the button's
+    // width its box is briefly narrower than its content, and clipping there
+    // would cut the label and chevron instead of letting them paint into the
+    // space the wrapper's invisible sizer already reserved. The brain icon
+    // keeps easing its color on the tuned curve.
     for (const value of LEVELS) {
       const html = renderToStaticMarkup(
         <ThinkingLevelControl
@@ -78,9 +81,34 @@ describe('ThinkingLevelControl motion', () => {
         />,
       );
       expect(html).toContain('model-controls__variant-trigger');
-      expect(html).toContain('overflow-hidden');
+      expect(html).toContain('overflow-visible');
+      expect(html).not.toContain('overflow-hidden');
       expect(html).not.toContain('thinking-level-swap-enter');
       expect(html).toContain('transition-colors thinking-level-ease');
+    }
+  });
+
+  test('the wrapper reserves the destination width with an invisible in-flow sizer while the button stays out of flow', () => {
+    // The sizer duplicates the trigger content in flow so the wrapper's
+    // layout width comes from the destination content, never from the
+    // button's animated width; the absolutely positioned button keeps its
+    // spring unclamped in both directions.
+    for (const value of LEVELS) {
+      const html = renderToStaticMarkup(
+        <ThinkingLevelControl
+          levels={LEVELS}
+          value={value}
+          onChange={() => {}}
+          buttonHeight=""
+          iconSize=""
+          textSize=""
+        />,
+      );
+      expect(html).toContain('model-controls__variant-wrapper');
+      expect(html).toContain('invisible');
+      expect(html).toContain('model-controls__variant-trigger absolute');
+      // The sizer and the button render the same content: label appears twice.
+      expect(html.match(/model-controls__variant-label/g)).toHaveLength(2);
     }
   });
 
