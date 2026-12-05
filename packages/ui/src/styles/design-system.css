@@ -67,6 +67,17 @@
     --sidebar-accent-foreground: oklch(0.25 0.02 40); /* Dark warm text */
     --sidebar-border: oklch(0.85 0.02 70); /* Warm border */
     --sidebar-ring: oklch(0.65 0.2 55); /* Focus ring */
+
+    /* Motion: springs traced as linear() easings (lib/motion/springs.ts,
+       whose test keeps these in step). Popups open on the popup spring and
+       close on a short fade; layout moves take the calmer layout spring.
+       The values are the springs' settle time and sampled position curve,
+       not hand-picked durations. */
+    --oc-motion-popup-duration: 251ms;
+    --oc-motion-popup-easing: linear(0, 0.0186, 0.0657, 0.1307, 0.2056, 0.2848, 0.364, 0.4406, 0.5127, 0.5791, 0.6394, 0.6933, 0.741, 0.7828, 0.819, 0.8501, 0.8767, 0.8992, 0.9182, 0.9341, 0.9473, 0.9581, 0.9671, 0.9743, 0.9802, 0.9849, 0.9887, 0.9917, 0.994, 0.9958, 0.9972, 0.9982, 1);
+    --oc-motion-popup-exit-duration: 110ms;
+    --oc-motion-layout-duration: 294ms;
+    --oc-motion-layout-easing: linear(0, 0.0344, 0.1145, 0.2151, 0.3209, 0.423, 0.5166, 0.5995, 0.6712, 0.7322, 0.7832, 0.8255, 0.8602, 0.8885, 0.9114, 0.9298, 0.9445, 0.9563, 0.9657, 0.9731, 0.9789, 0.9835, 0.9872, 0.99, 0.9922, 0.994, 0.9953, 0.9964, 0.9972, 0.9978, 0.9983, 0.9987, 1);
   }
 
   .dark {
@@ -280,6 +291,39 @@
   .oc-glass-tooltip,
   .oc-glass-panel {
     background-color: var(--oc-glass-color);
+  }
+}
+}
+
+/* Popups (menus, selects, tooltips) open on the popup spring and close on a
+   short fade. Only opacity and the transform properties move: a blanket
+   transition-all also eased the shadow, the size and the colours. Layered as
+   components, so a call site's transition-none (an instant tooltip) wins. */
+@layer components {
+.oc-popup-motion {
+  transition-property: opacity, transform, scale, translate;
+  transition-duration: var(--oc-motion-popup-duration);
+  transition-timing-function: var(--oc-motion-popup-easing);
+}
+
+/* iOS WebKit runs a transition on a linear() easing on the main thread at
+   60 Hz; a cubic-bezier it hands to the compositor. This one stays within 2%
+   of the popup spring (performance-engineering, references/ios-webkit.md).
+   The feature query matches iOS and iPadOS WebKit only. */
+@supports (-webkit-touch-callout: none) {
+  .oc-popup-motion {
+    transition-timing-function: cubic-bezier(0.26, 0.2, 0.13, 1);
+  }
+}
+
+.oc-popup-motion[data-ending-style] {
+  transition-duration: var(--oc-motion-popup-exit-duration);
+  transition-timing-function: ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-popup-motion {
+    transition-property: opacity;
   }
 }
 }
